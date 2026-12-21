@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  helm:
+    name: Helm chart lint and render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: azure/setup-helm@v4
+      - run: helm lint helm/hello-chart
+      - run: helm template ci-test helm/hello-chart > /dev/null
+      - name: Install Helm test dependencies
+        run: python3 -m pip install -r helm/requirements-test.txt
+      - name: Check Helm values and rendered profiles
+        run: python3 -m unittest discover -s helm/tests -p 'test_*.py'
+
+  manifests:
+    name: Kubernetes manifest validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+      - name: Validate manifests
+        run: ./kubeconform -strict -summary kubernetes
+
+  docker:
+    env:
+      DOCKER_BUILD_RECORD_UPLOAD: "false"
+    name: Docker image build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: docker/labs/multi-stage-builds
+          push: false
+          load: true
+          tags: devops-hello:ci
+      - name: Exercise read-only non-root container runtime
+        shell: bash
+        run: bash docker/labs/multi-stage-builds/test_runtime.sh devops-hello:ci --use-existing | tee docker-runtime.log
+      - name: Retain Docker runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-runtime-evidence
+          path: docker-runtime.log
+          retention-days: 7
+      - name: Exercise Dockerfile basics and command overrides
+        shell: bash
+        run: bash docker/labs/multi-stage-builds/basics/test_runtime.sh | tee dockerfile-basics.log
+      - name: Retain Dockerfile basics evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dockerfile-basics-evidence
+          path: dockerfile-basics.log
+          retention-days: 7

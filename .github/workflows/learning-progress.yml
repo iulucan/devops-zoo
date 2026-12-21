@@ -1,0 +1,83 @@
+name: Personal learning progress
+on:
+  pull_request:
+    paths:
+      - 'docs/progress/**'
+      - 'scripts/*learning*.py'
+      - 'scripts/tests/test_*progress.py'
+      - 'scripts/tests/test_record_learning_session.py'
+      - '.github/workflows/learning-progress.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/progress/**'
+      - 'scripts/*learning*.py'
+      - 'scripts/tests/test_*progress.py'
+      - 'scripts/tests/test_record_learning_session.py'
+      - '.github/workflows/learning-progress.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: learning-progress-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  progress:
+    name: Validate personal records and chart freshness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Test record validation, rendering and session recording
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+      - name: Validate the actual learner record
+        id: record
+        run: python3 scripts/learning_progress.py
+      - name: Generate downloadable previews from validated data
+        run: |
+          python3 scripts/render_learning_progress.py --write --output "$RUNNER_TEMP/learning-progress-preview"
+          cp docs/progress/sessions.json "$RUNNER_TEMP/learning-progress-preview/sessions.json"
+      - name: Check that committed charts match the learner record
+        run: python3 scripts/render_learning_progress.py --check
+      - name: Explain personal assessment coverage in the run summary
+        if: always() && steps.record.outcome == 'success'
+        env:
+          PROGRESS_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          import sys
+          sys.path.insert(0, 'scripts')
+          from learning_progress import PROFILES, load, measure, project_sessions
+          data = load()
+          lines = ['## My Learning Progress', '',
+                   f"Source: `{os.environ['PROGRESS_SOURCE_SHA']}`", '',
+                   'CI validates the record and charts. It does not assess the learner.', '']
+          for project, profile in PROFILES.items():
+              sessions = project_sessions(data, project)
+              lines += ['### ' + profile['folder_id'] + ' · ' + profile['title'], '']
+              if sessions:
+                  session = sessions[-1]
+                  score = measure(session)
+                  points = f"{score['points']}/100" if score['answered'] else 'Not assessed'
+                  lines += [f"Latest: **{session['date']} / {session['id']}**", '',
+                            '| Points | Assessed | Independent practice |', '| --- | --- | --- |',
+                            f"| {points} | {score['answered']}/50 | {score['reproduced']}/10 |", '']
+              else:
+                  lines += ['**No personal assessment recorded yet.** No learner points were awarded.', '']
+          lines += ['', 'Download the preview artifact for SVG charts and the source record.',
+                    'If the freshness check failed, regenerate and commit the charts with the record.', '']
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('\n'.join(lines))
+          PYTHON
+      - name: Retain chart previews even when the freshness check fails
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: learning-progress-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learning-progress-preview/
+          if-no-files-found: warn
+          retention-days: 14
