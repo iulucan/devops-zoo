@@ -1,0 +1,12 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  name: dag-default
+  namespace: argo
+spec:
+  workflowTemplateRef:
+    name: learning-dag
+  arguments:
+    parameters:
+    - name: message
+      value: hello argo

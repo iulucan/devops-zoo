@@ -1,0 +1,109 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  name: failure-gate
+  namespace: argo
+spec:
+  serviceAccountName: lab-runner
+  entrypoint: main
+  activeDeadlineSeconds: 180
+  parallelism: 2
+  ttlStrategy:
+    secondsAfterCompletion: 600
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+  volumes:
+  - name: scratch
+    emptyDir: {}
+  templates:
+  - name: main
+    dag:
+      tasks:
+      - name: fail
+        template: fail
+      - name: after
+        template: after
+        dependencies:
+        - fail
+  - name: fail
+    container:
+      image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      command:
+      - sh
+      - -eu
+      - -c
+      args:
+      - exit 7
+      env: []
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+      volumeMounts:
+      - name: scratch
+        mountPath: /tmp
+  - name: after
+    container:
+      image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      command:
+      - sh
+      - -eu
+      - -c
+      args:
+      - printf "must not execute\n"
+      env: []
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+      volumeMounts:
+      - name: scratch
+        mountPath: /tmp
+  - name: cleanup
+    container:
+      image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      command:
+      - sh
+      - -eu
+      - -c
+      args:
+      - printf "exit handler executed\n"
+      env: []
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+      volumeMounts:
+      - name: scratch
+        mountPath: /tmp
+  onExit: cleanup

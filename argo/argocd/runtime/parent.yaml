@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: runtime-parent
+  namespace: argocd-lab
+spec:
+  project: bootstrap-lab
+  source:
+    repoURL: https://github.com/iulucan/devops-zoo.git
+    targetRevision: main
+    path: argo/argocd/runtime/bootstrap-chart
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd-lab

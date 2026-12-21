@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: bootstrap-lab
+  namespace: argocd-lab
+spec:
+  description: Restricted learning project; manual sync only
+  sourceRepos:
+  - https://github.com/iulucan/devops-zoo.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: argocd-lab
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+  - group: argoproj.io
+    kind: Application

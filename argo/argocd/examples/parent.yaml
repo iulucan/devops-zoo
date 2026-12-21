@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: learning-parent
+  namespace: argocd-lab
+spec:
+  project: bootstrap-lab
+  source:
+    repoURL: https://github.com/iulucan/devops-zoo.git
+    targetRevision: main
+    path: argo/argocd/examples/children
+    directory:
+      recurse: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd-lab

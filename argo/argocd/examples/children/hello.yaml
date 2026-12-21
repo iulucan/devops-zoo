@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-lab
+  namespace: argocd-lab
+spec:
+  project: hello-lab
+  source:
+    repoURL: https://github.com/iulucan/devops-zoo.git
+    targetRevision: main
+    path: helm/hello-chart
+    helm:
+      valueFiles:
+      - ../../argo/argocd/examples/values-lab.yaml
+      skipTests: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argo-hello-lab
