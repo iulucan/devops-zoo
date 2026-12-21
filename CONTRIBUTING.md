@@ -14,6 +14,29 @@ Use English for guides, issues and pull requests. Maintainer work uses
    `archive/pr-N` tag when needed; the Argo fixture has its own stable tag.
    Do not create empty commits or duplicate issues to inflate activity.
 
+## Contribution attribution
+
+Use one focused issue and PR for each real lesson, exercise or correction. Keep
+separate changes reviewable; do not split a trivial edit merely to increase counts.
+
+GitHub contribution credit differs from the number of source commits in a PR:
+
+- Commit email must be linked to the author's GitHub account. Commits must meet
+  GitHub's standalone-repository/default-branch criteria; this repo uses `main`.
+- Issues and PRs opened in a standalone repository can also count, subject to
+  GitHub's criteria and display limits. They are separate activity types.
+- A squash merge creates one combined main commit. An `archive/pr-N` tag retains
+  source history but does not make those commits main ancestors.
+- Qualifying activity can take up to 24 hours to appear. A commit, issue and PR
+  are not a guaranteed three-point increase on the displayed graph.
+
+Check the merged commit's author attribution, linked issue and PR, and passing
+checks. Personal learning scores still require a real assessment, independently
+of GitHub activity.
+
+Sources: [GitHub contribution criteria](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference)
+and [missing contributions](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/troubleshooting-missing-contributions).
+
 ## Source and indexes
 
 Use lowercase topic names and `01-topic.md` for ordered lessons. Preserve standard
