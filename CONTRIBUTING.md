@@ -10,7 +10,9 @@ Use English for guides, issues and pull requests. Maintainer work uses
 3. Keep guides, catalogue entries, links and workflow examples consistent.
 4. Run the checks appropriate to the change and state any untested runtime scope.
 5. Open a PR linking the issue. Maintainer PRs use the `dev-ops` label and assignee `iulucan`.
-6. Merge after required checks pass. Do not create empty commits or duplicate issues to inflate activity.
+6. Use squash merge after required checks pass. Retain reviewed source commits with an
+   `archive/pr-N` tag when needed; the Argo fixture has its own stable tag.
+   Do not create empty commits or duplicate issues to inflate activity.
 
 ## Source and indexes
 
