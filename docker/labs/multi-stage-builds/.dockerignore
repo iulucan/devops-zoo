@@ -1,0 +1,5 @@
+# Allow only the inputs used by this Go exercise.
+*
+!go.mod
+!go.sum
+!*.go
