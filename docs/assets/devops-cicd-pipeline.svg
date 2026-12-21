@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860" role="img" aria-labelledby="title description">
+<title id="title">Our DevOps CI/CD learning pipeline</title>
+<desc id="description">Git and GitHub to CI, Docker, registry, reviewed GitOps and Helm configuration, Argo CD, Kubernetes and observation. Terraform and Ansible prepare owned Linux/VM infrastructure. Argo Workflows runs optional task Pods on Kubernetes. This is a conceptual learning diagram, not live run status.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#55dcd1"/></marker><marker id="mutedArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 8 4 0 8Z" fill="#a9bbd0"/></marker></defs>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="1280" height="860" rx="24" fill="#0b1220"/>
+<text x="44" y="43" font-size="13" fill="#55dcd1" letter-spacing="2">DEVOPS PROJECTS / FROM CODE TO OPERATIONS</text>
+<text x="44" y="91" font-size="38" fill="#eef5ff" font-weight="700">Our CI/CD learning pipeline</text>
+<text x="44" y="125" font-size="17" fill="#a9bbd0" >Build once. Review the desired state. Reconcile and observe.</text>
+<rect x="1002" y="25" width="234" height="32" rx="16" fill="#142136"/>
+<text x="1119" y="46" font-size="12" fill="#a9bbd0" text-anchor="middle" letter-spacing="1">CONCEPTUAL FLOW</text>
+<path d="M304 242L354 242" fill="none" stroke="#344d70" stroke-width="2" marker-end="url(#mutedArrow)"/>
+<path d="M614 242L664 242" fill="none" stroke="#344d70" stroke-width="2" marker-end="url(#mutedArrow)"/>
+<path d="M924 242L974 242" fill="none" stroke="#344d70" stroke-width="2" marker-end="url(#mutedArrow)"/>
+<path d="M1104 308L1104 385" fill="none" stroke="#344d70" stroke-width="2" marker-end="url(#mutedArrow)"/>
+<path d="M974 451L924 451" fill="none" stroke="#344d70" stroke-width="2" marker-end="url(#mutedArrow)"/>
+<path d="M664 451L614 451" fill="none" stroke="#344d70" stroke-width="2" marker-end="url(#mutedArrow)"/>
+<path d="M354 451L304 451" fill="none" stroke="#344d70" stroke-width="2" marker-end="url(#mutedArrow)"/>
+<text x="1118" y="349" font-size="12" fill="#a9bbd0" >Release PR</text>
+<rect x="44" y="176" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(64 193) scale(.8)" fill="none" stroke="#55dcd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7V27Q7 33 15 33H28M7 17Q26 17 26 7"/><circle cx="7" cy="5" r="3"/><circle cx="26" cy="5" r="3"/><circle cx="30" cy="33" r="3"/></g>
+<text x="282" y="210" font-size="13" fill="#55dcd1" text-anchor="end">01</text>
+<text x="64" y="251" font-size="22" fill="#eef5ff" font-weight="600">Git / GitHub</text>
+<text x="64" y="277" font-size="14" fill="#a9bbd0" >Branch, issue and pull request</text>
+<text x="64" y="297" font-size="12" fill="#a9bbd0" >Review the source change</text>
+<rect x="354" y="176" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(374 193) scale(.8)" fill="none" stroke="#55dcd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 3 3 5-6M15 8H34m-32 13 3 3 5-6m5 3H34m-32 13 3 3 5-6m5 3H34"/></g>
+<text x="592" y="210" font-size="13" fill="#55dcd1" text-anchor="end">02</text>
+<text x="374" y="251" font-size="22" fill="#eef5ff" font-weight="600">CI</text>
+<text x="374" y="277" font-size="14" fill="#a9bbd0" >GitHub Actions / Jenkins</text>
+<text x="374" y="297" font-size="12" fill="#a9bbd0" >Test, lint and validate</text>
+<rect x="664" y="176" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(684 193) scale(.8)" fill="none" stroke="#55dcd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="21" width="10" height="10" rx="2"/><rect x="14" y="21" width="10" height="10" rx="2"/><rect x="27" y="21" width="10" height="10" rx="2"/><rect x="14" y="8" width="10" height="10" rx="2"/><rect x="27" y="8" width="10" height="10" rx="2"/></g>
+<text x="902" y="210" font-size="13" fill="#55dcd1" text-anchor="end">03</text>
+<text x="684" y="251" font-size="22" fill="#eef5ff" font-weight="600">Docker</text>
+<text x="684" y="277" font-size="14" fill="#a9bbd0" >Build and exercise the image</text>
+<text x="684" y="297" font-size="12" fill="#a9bbd0" >Record the tested candidate</text>
+<rect x="974" y="176" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(994 193) scale(.8)" fill="none" stroke="#55dcd1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="19" cy="7" rx="17" ry="6"/><path d="M2 7v24c0 8 34 8 34 0V7M2 19c0 8 34 8 34 0"/></g>
+<text x="1212" y="210" font-size="13" fill="#55dcd1" text-anchor="end">04</text>
+<text x="994" y="251" font-size="22" fill="#eef5ff" font-weight="600">Registry</text>
+<text x="994" y="277" font-size="14" fill="#a9bbd0" >Store the release artifact</text>
+<text x="994" y="297" font-size="12" fill="#a9bbd0" >Keep its verified identity</text>
+<rect x="974" y="385" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(994 402) scale(.8)" fill="none" stroke="#b5a4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h20l8 8v27H6ZM26 2v9h8M12 18h15M12 25h15M12 32h8"/></g>
+<text x="1212" y="419" font-size="13" fill="#b5a4ff" text-anchor="end">05</text>
+<text x="994" y="460" font-size="22" fill="#eef5ff" font-weight="600">GitOps / Helm</text>
+<text x="994" y="486" font-size="14" fill="#a9bbd0" >Review chart and values</text>
+<text x="994" y="506" font-size="12" fill="#a9bbd0" >Select the release in Git</text>
+<rect x="664" y="385" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(684 402) scale(.8)" fill="none" stroke="#b5a4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14A15 15 0 0 0 7 8l-4 6M3 4v10h10M5 25a15 15 0 0 0 26 6l4-6M35 35V25H25"/></g>
+<text x="902" y="419" font-size="13" fill="#b5a4ff" text-anchor="end">06</text>
+<text x="684" y="460" font-size="22" fill="#eef5ff" font-weight="600">Argo CD</text>
+<text x="684" y="486" font-size="14" fill="#a9bbd0" >Reconcile desired resources</text>
+<text x="684" y="506" font-size="12" fill="#a9bbd0" >Observe sync and drift</text>
+<rect x="354" y="385" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(374 402) scale(.8)" fill="none" stroke="#b5a4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 1 16 9v18l-16 9-16-9V10ZM19 1v36M3 10l32 18M35 10 3 28"/><circle cx="19" cy="19" r="6" fill="#142136"/></g>
+<text x="592" y="419" font-size="13" fill="#b5a4ff" text-anchor="end">07</text>
+<text x="374" y="460" font-size="22" fill="#eef5ff" font-weight="600">Kubernetes</text>
+<text x="374" y="486" font-size="14" fill="#a9bbd0" >Run and reconcile workloads</text>
+<text x="374" y="506" font-size="12" fill="#a9bbd0" >Check readiness and HTTP</text>
+<rect x="44" y="385" width="260" height="132" rx="16" fill="#142136" stroke="#344d70" stroke-width="1"/>
+<g transform="translate(64 402) scale(.8)" fill="none" stroke="#b5a4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="37" height="29" rx="4"/><path d="m5 24 7-7 6 4 7-11 8 5M14 38h12M20 32v6"/></g>
+<text x="282" y="419" font-size="13" fill="#b5a4ff" text-anchor="end">08</text>
+<text x="64" y="460" font-size="22" fill="#eef5ff" font-weight="600">Observe</text>
+<text x="64" y="486" font-size="14" fill="#a9bbd0" >Prometheus + Grafana</text>
+<text x="64" y="506" font-size="12" fill="#a9bbd0" >Use evidence to decide</text>
+<text x="44" y="552" font-size="12" fill="#f2c66d" letter-spacing="1.5">SUPPORTING PLATFORM</text>
+<text x="974" y="552" font-size="12" fill="#b5a4ff" letter-spacing="1.5">KUBERNETES JOBS</text>
+<path d="M424 625V517" fill="none" stroke="#a9bbd0" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#mutedArrow)"/>
+<path d="M544 517V580H1104V625" fill="none" stroke="#b5a4ff" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#mutedArrow)"/>
+<text x="650" y="572" font-size="12" fill="#a9bbd0" >Optional task execution on the platform</text>
+<path d="M304 683H354" fill="none" stroke="#a9bbd0" stroke-width="1.5" marker-end="url(#mutedArrow)"/>
+<path d="M664 683H614" fill="none" stroke="#a9bbd0" stroke-width="1.5" marker-end="url(#mutedArrow)"/>
+<rect x="44" y="625" width="260" height="118" rx="16" fill="#101b2d" stroke="#344d70"/>
+<text x="62" y="663" font-size="21" fill="#f2c66d" font-weight="600">Terraform</text>
+<text x="62" y="694" font-size="14" fill="#a9bbd0" >Infrastructure plan and state</text>
+<text x="62" y="719" font-size="12" fill="#a9bbd0" >Provision when needed</text>
+<rect x="354" y="625" width="260" height="118" rx="16" fill="#101b2d" stroke="#344d70"/>
+<text x="372" y="663" font-size="21" fill="#f2c66d" font-weight="600">Linux / VM</text>
+<text x="372" y="694" font-size="14" fill="#a9bbd0" >Compute, networking, runtime</text>
+<text x="372" y="719" font-size="12" fill="#a9bbd0" >The owned host foundation</text>
+<rect x="664" y="625" width="260" height="118" rx="16" fill="#101b2d" stroke="#344d70"/>
+<text x="682" y="663" font-size="21" fill="#f2c66d" font-weight="600">Ansible</text>
+<text x="682" y="694" font-size="14" fill="#a9bbd0" >Host configuration and drift</text>
+<text x="682" y="719" font-size="12" fill="#a9bbd0" >Configure what you operate</text>
+<rect x="974" y="625" width="260" height="118" rx="16" fill="#101b2d" stroke="#344d70"/>
+<text x="992" y="663" font-size="21" fill="#b5a4ff" font-weight="600">Argo Workflows</text>
+<text x="992" y="694" font-size="14" fill="#a9bbd0" >Steps, DAGs and task Pods</text>
+<text x="992" y="719" font-size="12" fill="#a9bbd0" >Jobs with explicit outcomes</text>
+<text x="44" y="788" font-size="17" fill="#eef5ff" >Follow the arrows: a release change moves through eight connected responsibilities.</text>
+<rect x="44" y="810" width="1192" height="4" rx="2" fill="#26364d"/>
+<text x="44" y="841" font-size="13" fill="#a9bbd0" >Observe → review → improve     •     Supporting tools have their own change lifecycles.</text>
+</g></svg>
