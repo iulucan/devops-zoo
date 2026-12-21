@@ -15,7 +15,7 @@ spec:
     metadata:
       labels: *id001
       annotations:
-        learning.devops/release: broken
+        learning.devops/release: v1
     spec:
       securityContext:
         runAsNonRoot: true

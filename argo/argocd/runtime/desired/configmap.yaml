@@ -3,4 +3,4 @@ kind: ConfigMap
 metadata:
   name: gitops-runtime
 data:
-  RELEASE: broken
+  RELEASE: v1
