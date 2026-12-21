@@ -58,19 +58,19 @@ ffprobe -v error -select_streams v:0 \
   -of default=noprint_wrappers=1 docs/assets/devops-cicd-pipeline.gif
 ```
 
-## README covers
+## README cover and supplied illustrations
 
-The maintainer supplied two monochrome DevOps Zoo animations, displayed together
-at the top of [the README](../../README.md):
+The [README](../../README.md) displays only the containers-and-tools animation
+as its cover. The supplied pipeline doodle remains available as an alternate illustration.
 
 | Asset | Scene | Original format |
 | --- | --- | --- |
 | [Pipeline doodle](devops-zoo-bw-doodle.gif) | Commit → build → test → deploy → monitor | 900 × 396, 48 frames |
 | [Containers and tools](devops-zoo-bw-containers.gif) | Docker, CI/CD, Vault, Ansible and Helm aboard the pipeline ship | 900 × 446, 48 frames |
 
-The GIF bytes are preserved without recompression. README display widths retain
-the original aspect ratios. These are conceptual illustrations, not live pipeline
+The GIF bytes are preserved without recompression. The cover keeps its original
+aspect ratio. These are conceptual illustrations, not live pipeline
 status or proof that every illustrated tool is implemented in this curriculum.
 
 The earlier [Kubernetes sea cover](k8s-zoo-sea.gif) remains available as a supplied
-illustration; the root README now uses the DevOps-specific pair.
+illustration; the root README uses the DevOps containers-and-tools cover.
