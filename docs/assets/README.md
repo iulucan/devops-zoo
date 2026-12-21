@@ -57,3 +57,10 @@ ffprobe -v error -select_streams v:0 \
   -show_entries stream=width,height,nb_frames,duration \
   -of default=noprint_wrappers=1 docs/assets/devops-cicd-pipeline.gif
 ```
+
+## README cover
+
+[k8s-zoo-sea.gif](k8s-zoo-sea.gif) is the maintainer-supplied cover for
+[DevOps Zoo](../../README.md). The original 900 × 420, 96-frame GIF is preserved
+without recompression. It is a conceptual Kubernetes illustration, separate from
+the generated pipeline animation above, and is not a runtime status display.

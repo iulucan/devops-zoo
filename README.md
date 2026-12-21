@@ -1,7 +1,7 @@
 # DevOps Zoo
 
 <p align="center">
-  <img src="docs/assets/devops-infinity-loop.gif" alt="The DevOps learning loop connects development and operations" width="520" />
+  <img src="docs/assets/k8s-zoo-sea.gif" alt="Animated Kubernetes zoo ship with replicas, workloads, Helm and monitoring" width="900" />
 </p>
 
 Hands-on DevOps learning with concise guides, reproducible labs and exercises.
