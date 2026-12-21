@@ -18,7 +18,7 @@ to start every service or complete every lab at once.
 <!-- learning-order:start -->
 
 | Step | Topic | What you will find |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | 01 | [Linux foundations and DevOps operations](linux/README.md) | Ubuntu/Debian commands, then release automation, health/recovery and diagnostics. |
 | 02 | [Docker foundations](docker/README.md) | Docker foundations, CLI/Compose labs and Go multi-stage builds. |
 | 03 | [GitHub and GitHub Actions](github-actions/README.md) | Git/PR collaboration, events, artifacts, reuse, outputs, security and failure diagnosis. |

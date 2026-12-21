@@ -46,7 +46,9 @@ def render_readme():
     end = original.index(ORDER_END)
     if end < start:
         raise ValueError('README learning-order markers are reversed')
-    lines = ['', '', '| Step | Topic | What you will find |', '| --- | --- | --- | --- |']
+    columns = ('Step', 'Topic', 'What you will find')
+    lines = ['', '', '| ' + ' | '.join(columns) + ' |',
+             '| ' + ' | '.join('---' for _ in columns) + ' |']
     for step, item in enumerate(learning_projects(), 1):
         lines.append(f"| {step:02d} | [{item['title']}]({item['path']}/{item['start']}) | {item['summary']} |")
     return original[:start] + '\n'.join(lines) + '\n\n' + original[end:]
