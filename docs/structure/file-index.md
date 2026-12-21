@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **394**.
+Total tracked files: **395**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -158,6 +158,7 @@ Total tracked files: **394**.
 | [assets/devops-cicd-pipeline.svg](../../docs/assets/devops-cicd-pipeline.svg) | Repo-native SVG learning illustration |
 | [assets/devops-infinity-loop.gif](../../docs/assets/devops-infinity-loop.gif) | Animated learning illustration; binary asset |
 | [assets/h2o-devops-workflow.gif](../../docs/assets/h2o-devops-workflow.gif) | Animated learning illustration; binary asset |
+| [assets/k8s-zoo-sea.gif](../../docs/assets/k8s-zoo-sea.gif) | Animated learning illustration; binary asset |
 | [glossary.md](../../docs/glossary.md) | Glossary |
 | [helm-basics.md](../../docs/helm-basics.md) | Helm Basics |
 | [lab-evidence.md](../../docs/lab-evidence.md) | Verification boundaries |
