@@ -1,0 +1,9 @@
+{
+  "source": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/",
+  "reviewed": "2026-12-21",
+  "allowed": {
+    "127.0.0.1": "Loopback binding explicitly described by the official kubectl reference.",
+    "::1": "IPv6 loopback binding explicitly described by the official kubectl reference.",
+    "0.0.0.0": "Wildcard listener shown by the official kubectl reference; never a private environment address."
+  }
+}

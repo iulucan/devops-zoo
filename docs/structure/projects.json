@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "linux",
+      "path": "linux",
+      "title": "Linux foundations and DevOps operations",
+      "summary": "Ubuntu/Debian commands, then release automation, health/recovery and diagnostics.",
+      "prerequisites": "Bash/Python; Linux containers for the fundamentals exercise",
+      "start": "README.md",
+      "lab": "devops/README.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "reference/commands.md",
+      "workflow": "github-actions/workflow-examples/linux-fundamentals.yml",
+      "exercises": "exercises/README.md"
+    },
+    {
+      "id": "docker",
+      "path": "docker",
+      "title": "Docker foundations",
+      "summary": "Docker foundations, CLI/Compose labs and Go multi-stage builds.",
+      "prerequisites": "Docker Engine + Compose; Python for local checks",
+      "start": "README.md",
+      "lab": "labs/README.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "reference/commands.md",
+      "workflow": "github-actions/workflow-examples/docker-foundations.yml",
+      "exercises": "exercises/README.md"
+    },
+    {
+      "id": "github-actions",
+      "path": "github-actions",
+      "title": "GitHub and GitHub Actions",
+      "summary": "Git/PR collaboration, events, artifacts, reuse, outputs, security and failure diagnosis.",
+      "prerequisites": "Git; GitHub CLI optional; Go/curl for local artifact exercises",
+      "start": "README.md",
+      "lab": "docs/actions-lab.md",
+      "verification": "Go matrix, package, reusable verifier and returned SHA checked in CI",
+      "reference": "docs/commands.md",
+      "workflow": ".github/workflows/cicd-learning.yml",
+      "exercises": "exercises/README.md"
+    },
+    {
+      "id": "terraform",
+      "path": "terraform",
+      "title": "Terraform fundamentals",
+      "summary": "Built-in terraform_data resources, local state, saved plans, update and destroy.",
+      "prerequisites": "Terraform; Bash; Python; no cloud account required",
+      "start": "README.md",
+      "lab": "README.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "../docs/quick-reference/terraform.md",
+      "workflow": "github-actions/workflow-examples/terraform.yml",
+      "exercises": "exercises/README.md"
+    },
+    {
+      "id": "ansible",
+      "path": "ansible",
+      "title": "Ansible configuration management",
+      "summary": "Local inventory, role/template/handler, idempotence, check mode and drift repair.",
+      "prerequisites": "Python virtual environment; locked dependencies; no remote host required",
+      "start": "README.md",
+      "lab": "README.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "../docs/quick-reference/ansible.md",
+      "workflow": "github-actions/workflow-examples/ansible.yml"
+    },
+    {
+      "id": "kubernetes",
+      "path": "kubernetes",
+      "title": "Kubernetes fundamentals",
+      "summary": "Object/selector references and a separate probes, scaling and self-healing operations lab.",
+      "prerequisites": "kubectl; a disposable cluster for manual exercises",
+      "start": "README.md",
+      "lab": "operations/README.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "workflow": "github-actions/workflow-examples/kubernetes-runtime.yml",
+      "exercises": "exercises/README.md"
+    },
+    {
+      "id": "helm",
+      "path": "helm",
+      "title": "Helm charts",
+      "summary": "Values, schema, environments, ConfigMaps/Secrets, install, upgrade and rollback.",
+      "prerequisites": "Helm; Python/PyYAML; disposable Kubernetes for runtime",
+      "start": "README.md",
+      "lab": "docs/release-lifecycle.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "docs/values-reference.md",
+      "workflow": "github-actions/workflow-examples/helm-runtime.yml"
+    },
+    {
+      "id": "jenkins",
+      "path": "jenkins",
+      "title": "Jenkins controller and agent",
+      "summary": "Authenticated controller, separate agent, Declarative pipeline, reports and recovery.",
+      "prerequisites": "Docker Engine + Compose; Python; disposable sample credentials",
+      "start": "README.md",
+      "lab": "README.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "../docs/quick-reference/jenkins.md",
+      "workflow": "github-actions/workflow-examples/jenkins.yml"
+    },
+    {
+      "id": "argo",
+      "path": "argo",
+      "title": "Argo CD and Argo Workflows",
+      "summary": "GitOps reconciliation, app-of-apps, public Git/recovery, DAGs, retries and task RBAC.",
+      "prerequisites": "Kubernetes concepts; Helm/Python for static checks; isolated CI for live labs",
+      "start": "README.md",
+      "lab": "argocd/runtime/README.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "docs/commands.md",
+      "workflow": "github-actions/workflow-examples/argocd-live.yml"
+    },
+    {
+      "id": "monitoring",
+      "path": "monitoring",
+      "title": "Prometheus and Grafana",
+      "summary": "Scrape metrics, query PromQL, provision dashboards and observe alert failure/recovery.",
+      "prerequisites": "Docker Engine + Compose; curl; Python",
+      "start": "README.md",
+      "lab": "docs/promql-workbook.md",
+      "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
+      "reference": "../docs/quick-reference/monitoring.md",
+      "workflow": "github-actions/workflow-examples/monitoring.yml"
+    },
+    {
+      "id": "k8s",
+      "path": "k8s",
+      "title": "Kubernetes freestyle practice",
+      "summary": "A separate space for future experiments and study notes.",
+      "prerequisites": "Choose prerequisites per future exercise",
+      "start": "README.md",
+      "lab": "README.md",
+      "verification": "Scaffold only; no runtime claims"
+    },
+    {
+      "id": "k8s-certifications",
+      "path": "k8s-certifications",
+      "title": "Kubernetes certification preparation",
+      "summary": "CKA, CKAD and CKS study scaffolds for later development.",
+      "prerequisites": "See the selected certification study folder",
+      "start": "README.md",
+      "lab": "README.md",
+      "verification": "Scaffold only; no exam completion claims"
+    }
+  ],
+  "learning_order": [
+    "linux",
+    "docker",
+    "github-actions",
+    "terraform",
+    "ansible",
+    "kubernetes",
+    "helm",
+    "jenkins",
+    "argo",
+    "monitoring",
+    "k8s",
+    "k8s-certifications"
+  ]
+}
