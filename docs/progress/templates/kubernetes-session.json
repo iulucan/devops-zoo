@@ -1,0 +1,110 @@
+{
+  "id": "replace-with-k8s-session-id",
+  "date": "2026-11-08",
+  "project": "01",
+  "revision": null,
+  "stations": {
+    "01": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "02": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "03": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "04": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "05": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "06": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "07": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "08": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "09": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    },
+    "10": {
+      "scores": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "practice": "not_run"
+    }
+  },
+  "capstone": "not_run",
+  "note": ""
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="398" viewBox="0 0 1100 398" role="img" aria-labelledby="title description">
+<title id="title">Linux learning history</title>
+<desc id="description">Last twelve personal snapshots. Unassessed sessions are gaps; the Markdown table provides exact values.</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="1100" height="398" rx="24" fill="#0b1220"/>
+<text x="36" y="47" font-size="27" fill="#eef5ff" font-weight="700">Progress through practice</text>
+<text x="36" y="78" font-size="14" fill="#a9bbd0" >Latest 12 snapshots · fixed 100-point scale · compare question coverage before interpreting a rise</text>
+<text x="32" y="291.0" font-size="12" fill="#a9bbd0" >0</text>
+<path d="M76 286.0 H1050" stroke="#26364d" fill="none"/>
+<text x="32" y="249.75" font-size="12" fill="#a9bbd0" >25</text>
+<path d="M76 244.75 H1050" stroke="#26364d" fill="none"/>
+<text x="32" y="208.5" font-size="12" fill="#a9bbd0" >50</text>
+<path d="M76 203.5 H1050" stroke="#26364d" fill="none"/>
+<text x="32" y="167.25" font-size="12" fill="#a9bbd0" >75</text>
+<path d="M76 162.25 H1050" stroke="#26364d" fill="none"/>
+<text x="32" y="126.0" font-size="12" fill="#a9bbd0" >100</text>
+<path d="M76 121.0 H1050" stroke="#26364d" fill="none"/>
+<text x="550" y="194" font-size="21" fill="#eef5ff" text-anchor="middle">Your first assessment starts the story.</text>
+<text x="550" y="225" font-size="14" fill="#a9bbd0" text-anchor="middle">Unassessed snapshots do not become zero-score data points.</text>
+<text x="36" y="372" font-size="13" fill="#a9bbd0" >Lower labels show assessed questions / 50. Same-day sessions remain separate points.</text>
+</g>
+</svg>

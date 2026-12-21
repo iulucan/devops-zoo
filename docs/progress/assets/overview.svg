@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="438" viewBox="0 0 1100 438" role="img" aria-labelledby="title description">
+<title id="title">My Learning Progress — Docker overview</title>
+<desc id="description">No assessment recorded.</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="1100" height="438" rx="24" fill="#0b1220"/>
+<text x="36" y="42" font-size="13" fill="#55dcd1" letter-spacing="2">IULUCAN / PERSONAL LEARNING</text>
+<text x="36" y="91" font-size="36" fill="#eef5ff" font-weight="700">My Learning Progress</text>
+<text x="36" y="124" font-size="17" fill="#a9bbd0" >Docker foundations · self-assessment + independent practice</text>
+<text x="36" y="158" font-size="15" fill="#f2c66d" >Ready for your first assessment. No scores have been entered.</text>
+<rect x="36" y="186" width="336" height="153" rx="16" fill="#142136"/>
+<text x="56" y="216" font-size="12" fill="#a9bbd0" letter-spacing="1">KNOWLEDGE POINTS</text>
+<text x="56" y="267" font-size="30" fill="#55dcd1" font-weight="700">Not assessed</text>
+<text x="56" y="312" font-size="13" fill="#a9bbd0" >Read together with question coverage</text>
+<rect x="382" y="186" width="336" height="153" rx="16" fill="#142136"/>
+<text x="402" y="216" font-size="12" fill="#a9bbd0" letter-spacing="1">QUESTION COVERAGE</text>
+<text x="402" y="267" font-size="30" fill="#b5a4ff" font-weight="700">0 / 50</text>
+<text x="402" y="312" font-size="13" fill="#a9bbd0" >Questions with an explicit 0, 1 or 2</text>
+<rect x="728" y="186" width="336" height="153" rx="16" fill="#142136"/>
+<text x="748" y="216" font-size="12" fill="#a9bbd0" letter-spacing="1">INDEPENDENT PRACTICE</text>
+<text x="748" y="267" font-size="30" fill="#f2c66d" font-weight="700">0 / 10</text>
+<text x="748" y="312" font-size="13" fill="#a9bbd0" >Mini challenges marked reproduced</text>
+<text x="36" y="378" font-size="15" fill="#eef5ff" >0 recorded snapshots  ·  Capstone: Not run</text>
+<text x="36" y="408" font-size="14" fill="#a9bbd0" >Personal results only. Repository commits and successful CI do not award learning points.</text>
+</g>
+</svg>
