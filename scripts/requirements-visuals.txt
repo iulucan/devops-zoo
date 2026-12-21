@@ -1,0 +1,2 @@
+# Optional local GIF encoder; also requires librsvg and FFmpeg.
+Pillow==11.2.1
