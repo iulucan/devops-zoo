@@ -1,7 +1,8 @@
 # DevOps Zoo
 
 <p align="center">
-  <img src="docs/assets/k8s-zoo-sea.gif" alt="Animated Kubernetes zoo ship with replicas, workloads, Helm and monitoring" width="900" />
+  <a href="docs/assets/devops-zoo-bw-doodle.gif" title="Open full-size animation"><img src="docs/assets/devops-zoo-bw-doodle.gif" alt="DevOps Zoo ship moving through commit, build, test, deploy and monitor stages" width="420" /></a>
+  <a href="docs/assets/devops-zoo-bw-containers.gif" title="Open full-size animation"><img src="docs/assets/devops-zoo-bw-containers.gif" alt="DevOps Zoo ship carrying Docker, CI/CD, Vault, Ansible and Helm illustrations" width="420" /></a>
 </p>
 
 Hands-on DevOps learning with concise guides, reproducible labs and exercises.
