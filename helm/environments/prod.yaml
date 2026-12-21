@@ -1,0 +1,13 @@
+# Production-like learning example; size resources using real measurements.
+replicaCount: 3
+image:
+  tag: "0.4"
+service:
+  port: 80
+resources:
+  requests:
+    cpu: 200m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 256Mi

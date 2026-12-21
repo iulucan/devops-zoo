@@ -1,0 +1,13 @@
+# Staging: exercise multiple replicas with the same application version.
+replicaCount: 2
+image:
+  tag: "0.4"
+service:
+  port: 80
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 128Mi
