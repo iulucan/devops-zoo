@@ -1,0 +1,10 @@
+# Offline example: ssh -F THIS_FILE -G devops-lab (no connection).
+Host devops-lab
+    HostName training-node.example.invalid
+    User operator
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    BatchMode yes
+    ConnectTimeout 5
+    StrictHostKeyChecking yes
+    ForwardAgent no

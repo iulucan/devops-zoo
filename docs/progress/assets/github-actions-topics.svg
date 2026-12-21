@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="684" viewBox="0 0 1100 684" role="img" aria-labelledby="title description">
+<title id="title">GitHub + Actions station scores and practice states</title>
+<desc id="description">Git/staging: — / 10, 0 assessed, Not run; Branches/recovery: — / 10, 0 assessed, Not run; PRs/review: — / 10, 0 assessed, Not run; Jobs/dependencies: — / 10, 0 assessed, Not run; Events/contexts: — / 10, 0 assessed, Not run; Matrix/design: — / 10, 0 assessed, Not run; Outputs/reuse: — / 10, 0 assessed, Not run; Artifacts/cache: — / 10, 0 assessed, Not run; Security: — / 10, 0 assessed, Not run; Diagnosis/delivery: — / 10, 0 assessed, Not run</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="1100" height="684" rx="24" fill="#0b1220"/>
+<text x="36" y="47" font-size="27" fill="#eef5ff" font-weight="700">Your GitHub + Actions topic map</text>
+<text x="36" y="78" font-size="15" fill="#a9bbd0" >Each bar is out of 10 points. A dash means not assessed; coverage is shown separately.</text>
+<text x="36" y="117" font-size="12" fill="#a9bbd0" >STATION</text>
+<text x="336" y="117" font-size="12" fill="#a9bbd0" >KNOWLEDGE</text>
+<text x="775" y="117" font-size="12" fill="#a9bbd0" >ASSESSED</text>
+<text x="906" y="117" font-size="12" fill="#a9bbd0" >PRACTICE</text>
+<text x="36" y="161" font-size="16" fill="#eef5ff" >01  Git/staging</text>
+<rect x="336" y="145" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="161" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="161" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="161" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="209" font-size="16" fill="#eef5ff" >02  Branches/recovery</text>
+<rect x="336" y="193" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="209" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="209" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="209" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="257" font-size="16" fill="#eef5ff" >03  PRs/review</text>
+<rect x="336" y="241" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="257" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="257" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="257" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="305" font-size="16" fill="#eef5ff" >04  Jobs/dependencies</text>
+<rect x="336" y="289" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="305" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="305" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="305" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="353" font-size="16" fill="#eef5ff" >05  Events/contexts</text>
+<rect x="336" y="337" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="353" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="353" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="353" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="401" font-size="16" fill="#eef5ff" >06  Matrix/design</text>
+<rect x="336" y="385" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="401" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="401" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="401" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="449" font-size="16" fill="#eef5ff" >07  Outputs/reuse</text>
+<rect x="336" y="433" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="449" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="449" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="449" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="497" font-size="16" fill="#eef5ff" >08  Artifacts/cache</text>
+<rect x="336" y="481" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="497" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="497" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="497" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="545" font-size="16" fill="#eef5ff" >09  Security</text>
+<rect x="336" y="529" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="545" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="545" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="545" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="593" font-size="16" fill="#eef5ff" >10  Diagnosis/delivery</text>
+<rect x="336" y="577" width="330" height="14" rx="7" fill="#26364d"/>
+<text x="691" y="593" font-size="15" fill="#a9bbd0" >— / 10</text>
+<text x="795" y="593" font-size="15" fill="#a9bbd0" >0 / 5</text>
+<text x="906" y="593" font-size="14" fill="#a9bbd0" >Not run</text>
+<text x="36" y="657" font-size="14" fill="#a9bbd0" >Not run → Observed with guidance → Reproduced independently</text>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="344" viewBox="0 0 1100 344" role="img" aria-labelledby="title description">
+<title id="title">Kubernetes practice studio — observe, reason, recover</title>
+<desc id="description">Fifty core questions across ten stations. Follow the API request, explain reconciliation and verify recovery using owned lab resources.</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="1100" height="344" rx="24" fill="#0b1220"/>
+<path d="M835 40 998 122 998 243 835 317 682 243 682 122Z" fill="#142136" stroke="#326ce5" stroke-width="2"/>
+<path d="M762 147 835 113 908 147 908 220 835 255 762 220Z" fill="none" stroke="#55dcd1" stroke-width="2"/>
+<path d="M835 113V255M762 147 908 220M908 147 762 220" fill="none" stroke="#344d70" stroke-width="2"/>
+<g fill="#b5a4ff"><circle cx="835" cy="113" r="8"/><circle cx="762" cy="147" r="8"/><circle cx="908" cy="147" r="8"/></g>
+<g fill="#55dcd1"><circle cx="835" cy="255" r="8"/><circle cx="762" cy="220" r="8"/><circle cx="908" cy="220" r="8"/></g>
+<rect x="792" y="164" width="86" height="39" rx="9" fill="#326ce5"/>
+<text x="835" y="190" font-size="17" fill="#fff" text-anchor="middle">API</text>
+<text x="36" y="44" font-size="13" fill="#55dcd1" letter-spacing="2">PROJECT 05 / HANDS-ON LEARNING</text>
+<text x="36" y="99" font-size="40" font-weight="700" fill="#eef5ff">Kubernetes practice studio</text>
+<text x="36" y="136" font-size="18" fill="#a9bbd0">From desired state to evidence you can explain.</text>
+<g fill="#142136"><rect x="36" y="175" width="185" height="88" rx="14"/><rect x="233" y="175" width="185" height="88" rx="14"/><rect x="430" y="175" width="185" height="88" rx="14"/></g>
+<text x="54" y="204" font-size="12" fill="#55dcd1">01 / OBSERVE</text>
+<text x="54" y="238" font-size="20" fill="#eef5ff">Read the signals</text>
+<text x="251" y="204" font-size="12" fill="#b5a4ff">02 / REASON</text>
+<text x="251" y="238" font-size="20" fill="#eef5ff">Predict the change</text>
+<text x="448" y="204" font-size="12" fill="#f2c66d">03 / RECOVER</text>
+<text x="448" y="238" font-size="20" fill="#eef5ff">Verify the result</text>
+<text x="36" y="306" font-size="16" fill="#a9bbd0">50 questions · 10 stations · 10 mini challenges · explicit scope and cleanup</text>
+</g>
+</svg>

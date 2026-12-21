@@ -1,0 +1,66 @@
+name: Terraform local lifecycle lab
+
+on:
+  pull_request:
+    paths:
+      - 'terraform/**'
+      - 'github-actions/workflow-examples/terraform.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'terraform/**'
+      - 'github-actions/workflow-examples/terraform.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lifecycle:
+    name: Terraform lifecycle and workbook (${{ matrix.terraform }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        terraform: ['1.16.0', '1.17.2']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ matrix.terraform }}
+          terraform_wrapper: false
+      - name: Exercise the isolated local-state lifecycle
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/terraform
+          bash terraform/test_lifecycle.sh 2>&1 | tee .lab-output/terraform/lifecycle.log
+      - name: Execute the ten workbook drills and local installation recipe capstone
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 terraform/exercises/verify_workbook.py --run-drills \
+            2>&1 | tee .lab-output/terraform/workbook.log
+      - name: Verify fresh-checkout handoff and wrong-backend rejection
+        run: python3 terraform/use-cases/verify_existing_project.py
+      - name: Retain verification summary and log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: terraform-lifecycle-evidence-${{ matrix.terraform }}
+          path: |
+            .lab-output/terraform/summary.json
+            .lab-output/terraform/lifecycle.log
+            .lab-output/terraform/bootstrap-summary.json
+            .lab-output/terraform/workbook-summary.json
+            .lab-output/terraform/workbook.log
+            .lab-output/terraform/existing-project-summary.json
+          include-hidden-files: true
+          retention-days: 7

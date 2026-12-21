@@ -1,0 +1,57 @@
+name: Linux DevOps operations lab
+on:
+  pull_request:
+    paths: ['linux/devops/**', 'github-actions/workflow-examples/linux-devops.yml']
+  push:
+    branches: [main]
+    paths: ['linux/devops/**', 'github-actions/workflow-examples/linux-devops.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: linux-devops-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  operations:
+    name: Linux DevOps release health rollback and offline configuration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check script syntax
+        run: |
+          bash -n linux/devops/scripts/release.sh
+          python3 -m py_compile linux/devops/scripts/probe.py linux/devops/lab/app.py linux/devops/lab/verify_operations.py
+      - name: Exercise non-root local operations
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/linux-devops
+          python3 linux/devops/lab/verify_operations.py 2>&1 | tee .lab-output/linux-devops/runtime.log
+      - name: Independently validate retained summary and outcomes
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('.lab-output/linux-devops')
+          data = json.loads((root / 'summary.json').read_text())
+          log = (root / 'runtime.log').read_text()
+          assert data['platform'] == 'Linux' and data['uid'] != 0
+          assert data['check_count'] == len(data['checks']) == len(set(data['checks'])) == 18
+          assert data['cleanup_verified'] is True
+          assert data['final_active_version_before_cleanup'] == 'v2'
+          assert data['remote_ssh_connected'] is False and data['system_units_started'] is False
+          for name in data['checks']:
+              assert f'PASS {name}' in log, name
+          print('PASS independent persisted-summary contract')
+          PY
+      - name: Retain nonsecret lab evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-devops-evidence
+          path: .lab-output/linux-devops/
+          include-hidden-files: true
+          retention-days: 7

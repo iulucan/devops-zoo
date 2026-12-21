@@ -1,0 +1,11 @@
+[Unit]
+Description=Linux DevOps offline validation fixture
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/true
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes

@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: hello-lab
+  namespace: argocd-lab
+spec:
+  description: Restricted learning project; manual sync only
+  sourceRepos:
+  - https://github.com/iulucan/devops-zoo.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: argo-hello-lab
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+  - group: apps
+    kind: Deployment
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: ConfigMap

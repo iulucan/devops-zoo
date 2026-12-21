@@ -1,0 +1,31 @@
+services:
+  controller:
+    build:
+      context: .
+      target: controller
+    environment:
+      JAVA_OPTS: -Xms128m -Xmx768m -Djenkins.install.runSetupWizard=false
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?Set a local Jenkins lab password}
+      LAB_SOURCE_REVISION: ${LAB_SOURCE_REVISION:-local-worktree}
+    ports:
+      - "127.0.0.1:${JENKINS_PORT:-18080}:8080"
+    volumes:
+      - controller-home:/var/jenkins_home
+      - agent-bootstrap:/agent-config
+      - .:/lab:ro
+  agent:
+    build:
+      context: .
+      target: agent
+    entrypoint: ["bash", "/lab/start-agent.sh"]
+    depends_on:
+      - controller
+    volumes:
+      - agent-work:/home/jenkins/agent
+      - agent-bootstrap:/agent-config:ro
+      - .:/lab:ro
+
+volumes:
+  controller-home:
+  agent-bootstrap:
+  agent-work:

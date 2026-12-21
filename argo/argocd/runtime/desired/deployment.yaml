@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-runtime
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  progressDeadlineSeconds: 20
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: &id001
+      app: gitops-runtime
+  template:
+    metadata:
+      labels: *id001
+      annotations:
+        learning.devops/release: v1
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+      - name: http
+        image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+        command:
+        - sh
+        - -eu
+        - -c
+        args:
+        - 'if [ "$RELEASE" = broken ]; then exit 42; fi
+
+          mkdir -p /tmp/www
+
+          printf "%s\n" "$RELEASE" > /tmp/www/index.html
+
+          exec httpd -f -p 8080 -h /tmp/www
+
+          '
+        envFrom:
+        - configMapRef:
+            name: gitops-runtime
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /
+            port: http
+          initialDelaySeconds: 1
+          periodSeconds: 2
+        livenessProbe:
+          httpGet:
+            path: /
+            port: http
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            cpu: 100m
+            memory: 32Mi
+        volumeMounts:
+        - name: scratch
+          mountPath: /tmp
+      volumes:
+      - name: scratch
+        emptyDir: {}

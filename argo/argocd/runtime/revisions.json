@@ -1,0 +1,6 @@
+{
+  "healthy": "3b5fc760df666431d59b68b5fa301cfab48b5cc0",
+  "broken": "d4d50fa2b3bf9418ae29427a02e284852cc33722",
+  "reverted": "0c719dbe7957b3b148a0dfdf9445a75b5ee3aad6",
+  "scope": "argo/argocd/runtime/desired"
+}

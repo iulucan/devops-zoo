@@ -1,0 +1,13 @@
+# Development: a small footprint and a separate Service port.
+replicaCount: 1
+image:
+  tag: "0.4"
+service:
+  port: 8080
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi

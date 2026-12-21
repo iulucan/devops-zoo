@@ -1,0 +1,5 @@
+apiVersion: v2
+name: runtime-bootstrap
+description: Restricted app-of-apps child for the disposable GitOps lab
+type: application
+version: 0.1.0

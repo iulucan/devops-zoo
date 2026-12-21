@@ -1,0 +1,5 @@
+lab_root: ""
+lab_environment: dev
+lab_port: 8080
+lab_revision: v1
+lab_owned_marker: "devops-zoo:ansible-learning\n"

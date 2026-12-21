@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title description">
+<title id="title">Install the CLI or operate an existing project</title>
+<desc id="description">Route A obtains the right local Terraform executable and verifies its version. Route B identifies the existing root module, backend, workspace and inputs, initializes dependencies, reviews a plan and verifies an authorized change. A new workstation may need both routes.</desc>
+<rect width="1100" height="470" rx="24" fill="#0b1220"/>
+<g font-family="system-ui, sans-serif">
+<text x="34" y="38" font-size="13" fill="#bba7ff" letter-spacing="2">TERRAFORM / TWO DIFFERENT STARTING POINTS</text>
+<text x="34" y="88" font-size="34" font-weight="700" fill="#eef5ff">Install the tool. Then identify the project.</text>
+<rect x="34" y="120" width="502" height="245" rx="18" fill="#17263b"/>
+<rect x="556" y="120" width="510" height="245" rx="18" fill="#17263b"/>
+<text x="57" y="156" font-size="15" fill="#76dfce">ROUTE A / LOCAL CLI SETUP</text>
+<text x="57" y="196" font-size="23" fill="#eef5ff">Can I run the intended Terraform?</text>
+<text x="57" y="235" font-size="17" fill="#afc2d9">OS + architecture → explicit version</text>
+<text x="57" y="272" font-size="17" fill="#afc2d9">Trusted installation → resolved executable</text>
+<text x="57" y="309" font-size="17" fill="#afc2d9">Verify version → isolated smoke check</text>
+<text x="579" y="156" font-size="15" fill="#76dfce">ROUTE B / EXISTING PROJECT</text>
+<text x="579" y="196" font-size="23" fill="#eef5ff">Am I managing the intended state?</text>
+<text x="579" y="235" font-size="17" fill="#afc2d9">Root + backend + workspace + inputs</text>
+<text x="579" y="272" font-size="17" fill="#afc2d9">Initialize → inspect addresses → plan</text>
+<text x="579" y="309" font-size="17" fill="#afc2d9">Review → authorized apply → verify</text>
+<path d="M285 365 V397 H811 V365" fill="none" stroke="#bba7ff" stroke-width="2"/>
+<text x="550" y="428" text-anchor="middle" font-size="17" fill="#f2c66d">A new laptop often needs both. init prepares a directory; it does not install the CLI.</text>
+</g></svg>

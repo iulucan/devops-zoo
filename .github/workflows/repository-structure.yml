@@ -1,0 +1,28 @@
+name: Repository structure and indexes
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  integrity:
+    name: Project catalogue file targets and source syntax
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install the existing YAML parser dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/repository-check-venv"
+          "$RUNNER_TEMP/repository-check-venv/bin/pip" install -r argo/lab/requirements.txt
+      - name: Check generated indexes and repository integrity
+        run: |
+          python3 -m unittest discover -s scripts/tests -p 'test_repository_layout.py'
+          python3 scripts/repository_index.py --check
+          "$RUNNER_TEMP/repository-check-venv/bin/python" scripts/check_repository.py
+          python3 -m unittest discover -s scripts/tests -p 'test_public_content.py'
+          python3 scripts/check_public_content.py

@@ -1,0 +1,48 @@
+name: Jenkins runtime lab
+
+on:
+  pull_request:
+    paths:
+      - 'jenkins/**'
+      - 'github-actions/workflow-examples/jenkins.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'jenkins/**'
+      - 'github-actions/workflow-examples/jenkins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jenkins-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    name: Jenkins controller agent failure and recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run disposable Jenkins and agent
+        shell: bash
+        env:
+          JENKINS_ADMIN_PASSWORD: ci-only-disposable-password
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/jenkins
+          bash jenkins/test_runtime.sh 2>&1 | tee .lab-output/jenkins/runtime.log
+      - name: Retain nonsecret runtime evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jenkins-runtime-evidence
+          path: |
+            .lab-output/jenkins/runtime.log
+            .lab-output/jenkins/runtime/
+          include-hidden-files: true
+          retention-days: 7

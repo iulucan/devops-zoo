@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: runtime-child
+  namespace: argocd-lab
+spec:
+  project: hello-lab
+  source:
+    repoURL: https://github.com/iulucan/devops-zoo.git
+    targetRevision: {{ required "workloadRevision is required" .Values.workloadRevision | quote }}
+    path: argo/argocd/runtime/desired
+    directory:
+      recurse: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argo-hello-lab

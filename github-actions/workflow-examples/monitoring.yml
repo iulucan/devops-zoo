@@ -1,0 +1,47 @@
+name: Monitoring runtime lab
+
+on:
+  pull_request:
+    paths:
+      - 'monitoring/**'
+      - 'github-actions/workflow-examples/monitoring.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'monitoring/**'
+      - 'github-actions/workflow-examples/monitoring.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitoring-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  monitoring:
+    name: Scrape dashboard alert and recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run disposable monitoring stack
+        shell: bash
+        env:
+          GRAFANA_ADMIN_PASSWORD: ci-only-disposable-password
+        run: |
+          set -o pipefail
+          bash monitoring/test_runtime.sh 2>&1 | tee monitoring-runtime.log
+      - name: Retain runtime evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: monitoring-runtime-evidence
+          path: |
+            monitoring-runtime.log
+            .lab-output/monitoring-queries/
+          include-hidden-files: true # Explicit paths include the ignored .lab-output directory.
+          retention-days: 7

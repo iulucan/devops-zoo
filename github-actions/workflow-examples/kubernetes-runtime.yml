@@ -1,0 +1,68 @@
+name: Kubernetes operations lab
+
+on:
+  pull_request:
+    paths:
+      - 'kubernetes/**'
+      - 'docker/labs/multi-stage-builds/**'
+      - 'github-actions/workflow-examples/kubernetes-runtime.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'kubernetes/**'
+      - 'docker/labs/multi-stage-builds/**'
+      - 'github-actions/workflow-examples/kubernetes-runtime.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  operations:
+    name: Kubernetes probes scaling self-healing
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check manifest contracts
+        run: |
+          python3 -m pip install -r kubernetes/operations/requirements-test.txt
+          python3 kubernetes/operations/test_manifests.py
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: docker/labs/multi-stage-builds
+          push: false
+          load: true
+          tags: devops-hello:lab
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: kubernetes-learning
+      - name: Load the tested application image
+        run: kind load docker-image devops-hello:lab --name kubernetes-learning
+      - name: Exercise Kubernetes operations
+        shell: bash
+        run: bash kubernetes/operations/test_runtime.sh kind-kubernetes-learning | tee kubernetes-runtime.log
+      - name: Practice Service wiring failure and recovery
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/kubernetes-practice
+          python3 kubernetes/exercises/verify_capstone.py kind-kubernetes-learning \
+            2>&1 | tee .lab-output/kubernetes-practice/runtime.log
+      - name: Retain capstone HTTP and cleanup evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kubernetes-capstone-evidence
+          path: |
+            .lab-output/kubernetes-practice/summary.json
+            .lab-output/kubernetes-practice/runtime.log
+          include-hidden-files: true
+          retention-days: 7
+      - name: Retain Kubernetes runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubernetes-runtime-evidence
+          path: kubernetes-runtime.log
+          retention-days: 7

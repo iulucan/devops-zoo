@@ -1,0 +1,11 @@
+[Unit]
+Description=Linux DevOps calendar timer validation fixture
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=60s
+Persistent=true
+Unit=linux-devops-fixture.service
+
+[Install]
+WantedBy=timers.target

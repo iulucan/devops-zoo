@@ -1,0 +1,7 @@
+- name: Configure the owned local learning directory
+  hosts: lab
+  connection: local
+  become: false
+  gather_facts: false
+  roles:
+    - service_config

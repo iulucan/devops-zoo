@@ -1,0 +1,10 @@
+- name: Remove only the owned local learning directory
+  hosts: lab
+  connection: local
+  become: false
+  gather_facts: false
+  tasks:
+    - name: Apply the explicit cleanup tasks
+      ansible.builtin.import_role:
+        name: service_config
+        tasks_from: cleanup

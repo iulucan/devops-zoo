@@ -1,0 +1,40 @@
+name: Docker foundations lab
+on:
+  pull_request:
+    paths: ['docker/**', 'github-actions/workflow-examples/docker-foundations.yml']
+  push:
+    branches: [main]
+    paths: ['docker/**', 'github-actions/workflow-examples/docker-foundations.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: docker-foundations-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  runtime:
+    name: Docker foundations CLI and Compose runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check application HTTP behavior
+        run: python3 -m unittest discover -s docker/labs/web -p 'test_*.py'
+      - name: Verify actual Docker lifecycle and cleanup
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/docker-foundations
+          python3 docker/labs/verify_runtime.py 2>&1 | tee .lab-output/docker-foundations/runtime.log
+      - name: Retain nonsecret verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docker-foundations-evidence
+          path: |
+            .lab-output/docker-foundations/summary.json
+            .lab-output/docker-foundations/runtime.log
+          include-hidden-files: true
+          retention-days: 7

@@ -1,0 +1,198 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: learning-dag
+  namespace: argo
+spec:
+  serviceAccountName: lab-runner
+  entrypoint: main
+  activeDeadlineSeconds: 180
+  parallelism: 2
+  ttlStrategy:
+    secondsAfterCompletion: 600
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+  volumes:
+  - name: scratch
+    emptyDir: {}
+  templates:
+  - name: main
+    dag:
+      tasks:
+      - name: prepare
+        template: prepare
+      - name: check
+        template: check
+        dependencies:
+        - prepare
+        arguments:
+          parameters:
+          - name: message
+            value: '{{tasks.prepare.outputs.parameters.message}}'
+      - name: fingerprint
+        template: fingerprint
+        dependencies:
+        - prepare
+        arguments:
+          parameters:
+          - name: message
+            value: '{{tasks.prepare.outputs.parameters.message}}'
+      - name: finish
+        template: finish
+        dependencies:
+        - check
+        - fingerprint
+        arguments:
+          parameters:
+          - name: message
+            value: '{{tasks.prepare.outputs.parameters.message}}'
+          - name: digest
+            value: '{{tasks.fingerprint.outputs.parameters.digest}}'
+  - name: prepare
+    outputs:
+      parameters:
+      - name: message
+        valueFrom:
+          path: /tmp/message
+    container:
+      image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      command:
+      - sh
+      - -eu
+      - -c
+      args:
+      - printf %s "$MESSAGE" > /tmp/message
+      env:
+      - name: MESSAGE
+        value: '{{workflow.parameters.message}}'
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+      volumeMounts:
+      - name: scratch
+        mountPath: /tmp
+  - name: check
+    inputs:
+      parameters:
+      - name: message
+    container:
+      image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      command:
+      - sh
+      - -eu
+      - -c
+      args:
+      - test "$MESSAGE" = "$EXPECTED"
+      env:
+      - name: MESSAGE
+        value: '{{inputs.parameters.message}}'
+      - name: EXPECTED
+        value: '{{workflow.parameters.message}}'
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+      volumeMounts:
+      - name: scratch
+        mountPath: /tmp
+  - name: fingerprint
+    inputs:
+      parameters:
+      - name: message
+    outputs:
+      parameters:
+      - name: digest
+        valueFrom:
+          path: /tmp/digest
+    container:
+      image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      command:
+      - sh
+      - -eu
+      - -c
+      args:
+      - printf %s "$MESSAGE" | sha256sum | cut -d ' ' -f 1 | tr -d '\n' > /tmp/digest
+      env:
+      - name: MESSAGE
+        value: '{{inputs.parameters.message}}'
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+      volumeMounts:
+      - name: scratch
+        mountPath: /tmp
+  - name: finish
+    inputs:
+      parameters:
+      - name: message
+      - name: digest
+    outputs:
+      parameters:
+      - name: receipt
+        valueFrom:
+          path: /tmp/receipt
+    container:
+      image: busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      command:
+      - sh
+      - -eu
+      - -c
+      args:
+      - printf "%s|%s" "$MESSAGE" "$DIGEST" > /tmp/receipt
+      env:
+      - name: MESSAGE
+        value: '{{inputs.parameters.message}}'
+      - name: DIGEST
+        value: '{{inputs.parameters.digest}}'
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+          - ALL
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 100m
+          memory: 32Mi
+      volumeMounts:
+      - name: scratch
+        mountPath: /tmp
+  arguments:
+    parameters:
+    - name: message
+      value: hello argo

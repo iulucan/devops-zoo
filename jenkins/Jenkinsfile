@@ -1,0 +1,53 @@
+pipeline {
+    agent { label 'lab-agent' }
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 3, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '5', artifactNumToKeepStr: '5'))
+    }
+    parameters {
+        booleanParam(name: 'INJECT_FAILURE', defaultValue: false,
+                     description: 'Intentionally fail one test to observe stage gating')
+    }
+    environment {
+        INJECT_FAILURE = "${params.INJECT_FAILURE}"
+        LAB_ENV = 'dev'
+    }
+    stages {
+        stage('Prepare') {
+            steps {
+                deleteDir()
+                sh 'cp /lab/app/*.py .'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh 'python3 run_tests.py'
+            }
+        }
+        stage('Package') {
+            steps {
+                sh '''
+                    set -eu
+                    echo PACKAGE_STAGE_EXECUTED
+                    mkdir -p package dist
+                    cp app.py package/
+                    python3 -m zipapp package -m app:main -o dist/demo.pyz
+                    python3 dist/demo.pyz > dist/environment.json
+                    sha256sum dist/demo.pyz > dist/SHA256SUMS
+                '''
+                writeFile file: 'dist/source-revision.txt', text: "${env.LAB_SOURCE_REVISION}\n"
+                archiveArtifacts artifacts: 'dist/*', fingerprint: true
+            }
+        }
+    }
+    post {
+        always {
+            junit testResults: 'reports/tests.xml', allowEmptyResults: false, skipPublishingChecks: true
+        }
+        cleanup {
+            deleteDir()
+        }
+    }
+}

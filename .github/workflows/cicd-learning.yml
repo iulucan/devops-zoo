@@ -1,0 +1,134 @@
+name: CI/CD learning lab
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cicd-learning-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  workbook:
+    name: GitHub and Actions workbook drills
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Execute bounded local models and candidate rejection/recovery
+        env:
+          WORKBOOK_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p .lab-output/actions-workbook
+          python3 github-actions/exercises/verify_workbook.py \
+            --run-drills --expected-source "$WORKBOOK_SOURCE_SHA" \
+            2>&1 | tee .lab-output/actions-workbook/workbook.log
+      - name: Retain local drill outcomes separately from the real candidate pipeline
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: actions-workbook-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lab-output/actions-workbook/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+  test:
+    name: Go tests (${{ matrix.go }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ['1.26.x', '1.27.x']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false # This standard-library-only module has no go.sum.
+      - name: Test and inspect the existing service
+        working-directory: docker/labs/multi-stage-builds
+        run: |
+          go test -race -count=1 -v ./...
+          go vet ./...
+      - name: Practice isolated test failure and recovery
+        run: bash github-actions/failure_recovery.sh
+      - name: Retain diagnosis evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: failure-recovery-go-${{ matrix.go }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .lab-output/failure-recovery/
+          if-no-files-found: warn
+          retention-days: 7
+
+  package:
+    name: Package tested source
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - name: Build once and record source identity
+        working-directory: docker/labs/multi-stage-builds
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o "$GITHUB_WORKSPACE/dist/hello" .
+          printf '%s\n' "$SOURCE_SHA" > "$GITHUB_WORKSPACE/dist/source-revision.txt"
+          go version > "$GITHUB_WORKSPACE/dist/toolchain.txt"
+          cd "$GITHUB_WORKSPACE/dist"
+          sha256sum hello source-revision.txt toolchain.txt > SHA256SUMS
+      - name: Retain the candidate artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hello-linux-amd64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  smoke:
+    name: Verify downloaded artifact
+    needs: package
+    uses: ./.github/workflows/reusable-artifact-verify.yml
+    with:
+      artifact_name: hello-linux-amd64-${{ github.run_id }}-${{ github.run_attempt }}
+      expected_source_sha: ${{ github.sha }}
+      write_summary: true
+
+  receipt:
+    name: Check reusable workflow output
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Confirm the returned verified identity
+        env:
+          VERIFIED_SOURCE_SHA: ${{ needs.smoke.outputs.verified_source_sha }}
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          test -n "$VERIFIED_SOURCE_SHA"
+          test "$VERIFIED_SOURCE_SHA" = "$EXPECTED_SOURCE_SHA"
+          printf 'PASS reusable workflow returned the verified source identity\n'

@@ -1,0 +1,14 @@
+fullnameOverride: argo-hello
+replicaCount: 1
+config:
+  LESSON: gitops-manual-sync
+service:
+  type: ClusterIP
+  port: 80
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi
