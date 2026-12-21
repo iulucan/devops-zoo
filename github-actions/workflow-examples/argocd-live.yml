@@ -1,0 +1,72 @@
+name: Argo CD live GitOps lab
+on:
+  pull_request:
+    paths: ['argo/argocd/runtime/**', 'argo/argocd/examples/project.yaml', 'argo/argocd/examples/bootstrap-project.yaml', 'github-actions/workflow-examples/argocd-live.yml']
+  push:
+    branches: [main]
+    paths: ['argo/argocd/runtime/**', 'argo/argocd/examples/project.yaml', 'argo/argocd/examples/bootstrap-project.yaml', 'github-actions/workflow-examples/argocd-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: argocd-live-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gitops:
+    name: Public Git app-of-apps sync drift and Git revert recovery
+    if: github.repository == 'iulucan/devops-zoo' && github.actor == 'iulucan'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0 # Verify the actual fault and Git-revert commit history.
+          persist-credentials: false
+      - name: Install lab dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/argocd-live-venv"
+          "$RUNNER_TEMP/argocd-live-venv/bin/pip" install -r argo/lab/requirements.txt
+      - name: Check bootstrap chart
+        run: |
+          helm lint argo/argocd/runtime/bootstrap-chart
+          "$RUNNER_TEMP/argocd-live-venv/bin/python" -m unittest discover -s argo/argocd/runtime -p test_source_contracts.py -v
+      - name: Execute live public-Git reconciliation on disposable kind
+        shell: bash
+        env:
+          ARGO_DISPOSABLE_LAB: 'yes'
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/argocd-live
+          "$RUNNER_TEMP/argocd-live-venv/bin/python" argo/argocd/runtime/verify_live.py 2>&1 | tee .lab-output/argocd-live/runtime.log
+      - name: Independently inspect persisted evidence
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('.lab-output/argocd-live')
+          data = json.loads((root / 'summary.json').read_text())
+          for key in ('public_git_reconciled','app_of_apps_executed','drift_detected_and_repaired','forbidden_destination_rejected','repository_secret_absent','cleanup_verified'):
+              assert data[key] is True, key
+          assert data['broken_exit_code'] == 42 and data['recovery_http_body'] == 'v1\n'
+          assert data['api_server_login_tested'] is False and data['auto_prune_tested'] is False
+          assert data['check_count'] == len(data['checks']) == len(set(data['checks']))
+          log = (root / 'runtime.log').read_text()
+          for check in data['checks']:
+              assert 'PASS ' + check in log, check
+          cases = {item['label']: item for item in json.loads((root / 'observations.json').read_text())}
+          assert cases['manual-drift-out-of-sync']['sync'] == 'OutOfSync'
+          assert cases['broken-Git-revision']['health'] == 'Degraded'
+          recovered = cases['Git-revert-recovered']
+          assert recovered['health'] == 'Healthy' and recovered['sync'] == 'Synced'
+          assert recovered['applied_revision'] == data['revisions']['reverted'] == recovered['compared_revision']
+          print('PASS independent persisted GitOps outcomes and cleanup contract')
+          PY
+      - name: Retain nonsecret observations and summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: argocd-live-evidence
+          path: .lab-output/argocd-live/
+          retention-days: 7

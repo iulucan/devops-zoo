@@ -1,0 +1,56 @@
+name: Argo learning lab
+on:
+  pull_request:
+    paths: ['argo/**', 'helm/hello-chart/**', 'github-actions/workflow-examples/argo-learning.yml']
+  push:
+    branches: [main]
+    paths: ['argo/**', 'helm/hello-chart/**', 'github-actions/workflow-examples/argo-learning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: argo-learning-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  runtime:
+    name: Argo Workflows runtime and CD schema lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create isolated Python environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/argo-venv"
+          "$RUNNER_TEMP/argo-venv/bin/pip" install -r argo/lab/requirements.txt
+      - name: Validate and execute in an owned disposable cluster
+        env:
+          ARGO_DISPOSABLE_LAB: 'yes'
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/argo
+          "$RUNNER_TEMP/argo-venv/bin/python" argo/lab/run_lab.py 2>&1 | tee .lab-output/argo/runtime.log
+      - name: Independently check persisted result
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('.lab-output/argo')
+          data = json.loads((root / 'summary.json').read_text())
+          assert data['cleanup_verified'] and data['argo_workflows_executed']
+          assert data['argo_cd_reconciled'] is False
+          assert data['check_count'] == len(data['checks']) == len(set(data['checks']))
+          assert data['workflow_phases'] == {'dag-default':'Succeeded', 'dag-custom':'Succeeded', 'retry-recover':'Succeeded', 'retry-fail':'Failed', 'failure-gate':'Failed'}
+          for check in data['checks']:
+              assert 'PASS ' + check in (root / 'runtime.log').read_text()
+          print('PASS independent workflow outcome and cleanup contract')
+          PY
+      - name: Retain nonsecret execution evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: argo-learning-evidence
+          path: .lab-output/argo/
+          retention-days: 7

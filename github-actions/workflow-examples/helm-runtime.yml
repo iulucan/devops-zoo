@@ -1,0 +1,39 @@
+name: Helm runtime lab
+
+on:
+  pull_request:
+    paths:
+      - 'helm/**'
+      - 'github-actions/workflow-examples/helm-runtime.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'helm/**'
+      - 'github-actions/workflow-examples/helm-runtime.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    name: Helm install upgrade rollback
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v4.2.4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: helm-learning
+      - name: Exercise the release lifecycle
+        shell: bash
+        run: bash helm/scripts/test_release_lifecycle.sh kind-helm-learning | tee helm-lifecycle.log
+      - name: Retain runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: helm-lifecycle-evidence
+          path: helm-lifecycle.log
+          retention-days: 7

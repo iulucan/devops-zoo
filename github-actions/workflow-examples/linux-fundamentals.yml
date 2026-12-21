@@ -1,0 +1,115 @@
+name: Linux fundamentals lab
+on:
+  pull_request:
+    paths: ['linux/**', 'github-actions/workflow-examples/linux-fundamentals.yml']
+  push:
+    branches: [main]
+    paths: ['linux/**', 'github-actions/workflow-examples/linux-fundamentals.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: linux-fundamentals-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  practice:
+    name: Linux fundamentals (${{ matrix.os }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu
+            image: ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+          - os: debian
+            image: debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+    env:
+      LAB_OS: ${{ matrix.os }}
+      LAB_IMAGE: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Bash syntax
+        run: bash -n linux/labs/fundamentals.sh
+      - name: Exercise isolated non-root Linux commands
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p .lab-output/linux
+          docker pull "$LAB_IMAGE"
+          docker run --rm --init --read-only --network none --user 10001:10001 \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/linux/labs,dst=/lab,readonly" \
+            --env "EXPECTED_OS=$LAB_OS" "$LAB_IMAGE" bash /lab/fundamentals.sh \
+            2>&1 | tee ".lab-output/linux/$LAB_OS.log"
+      - name: Independently verify persisted outcome evidence
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          name = os.environ['LAB_OS']
+          log = Path(f'.lab-output/linux/{name}.log').read_text()
+          records = [line.removeprefix('LINUX_SUMMARY ') for line in log.splitlines() if line.startswith('LINUX_SUMMARY ')]
+          assert len(records) == 1, 'missing or duplicate lifecycle summary'
+          summary = json.loads(records[0])
+          assert summary['os_id'] == name
+          assert summary['version_id'] == {'ubuntu': '24.04', 'debian': '13'}[name]
+          assert summary['uid'] == 10001 and summary['checks'] == 17
+          assert summary['cleanup_verified'] is True
+          assert len([line for line in log.splitlines() if line.startswith('PASS ')]) == 18
+          assert 'PASS actual-denied-write-preserves-content' in log
+          assert 'PASS owned-child-signal-and-wait' in log
+          summary['image'] = os.environ['LAB_IMAGE']
+          Path(f'.lab-output/linux/{name}.json').write_text(json.dumps(summary, indent=2) + '\n')
+          print('PASS independent outcome verification:', summary)
+          PY
+      - name: Run the ten workbook drills and recovery capstone as non-root Linux
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 linux/exercises/verify_workbook.py
+          # The pinned minimal distribution images need only Bash/GNU tools.
+          # Python stays on the runner and sends the reviewed blocks to the container.
+          python3 - <<'PY' > .lab-output/linux/workbook.sh
+          from pathlib import Path
+          import re
+          print('set -eu')
+          for page in sorted(Path('linux/exercises').glob('[0-9][0-9]-*.md')):
+              blocks = re.findall(r'^```bash\n(.*?)^```', page.read_text(), re.M | re.S)
+              assert len(blocks) == 1
+              print(blocks[0])
+              print(f"printf 'PASS workbook {page.stem}\\n'")
+          print('bash /exercise/capstone.sh')
+          PY
+          docker run --rm --init --read-only --network none --user 10001:10001 \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/.lab-output/linux/workbook.sh,dst=/workbook.sh,readonly" \
+            --mount "type=bind,src=$GITHUB_WORKSPACE/linux/exercises,dst=/exercise,readonly" \
+            "$LAB_IMAGE" bash /workbook.sh 2>&1 | tee ".lab-output/linux/$LAB_OS-workbook.log"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          log = Path(f".lab-output/linux/{os.environ['LAB_OS']}-workbook.log").read_text()
+          stations = [line for line in log.splitlines() if line.startswith('PASS workbook ')]
+          assert len(stations) == len(set(stations)) == 10
+          records = [line.removeprefix('LINUX_CAPSTONE ') for line in log.splitlines()
+                     if line.startswith('LINUX_CAPSTONE ')]
+          assert len(records) == 1
+          summary = json.loads(records[0])
+          assert summary == {'broken_status': 23, 'recovered_status': 0,
+                             'report': 'release=v1 count=3', 'cleanup_verified': True}
+          print('PASS ten workbook drills and independent recovery evidence')
+          PY
+      - name: Retain nonsecret outcome evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-fundamentals-${{ matrix.os }}
+          path: .lab-output/linux/
+          include-hidden-files: true
+          retention-days: 7
