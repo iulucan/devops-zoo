@@ -1,8 +1,7 @@
 # DevOps Zoo
 
 <p align="center">
-  <a href="docs/assets/devops-zoo-bw-doodle.gif" title="Open full-size animation"><img src="docs/assets/devops-zoo-bw-doodle.gif" alt="DevOps Zoo ship moving through commit, build, test, deploy and monitor stages" width="420" /></a>
-  <a href="docs/assets/devops-zoo-bw-containers.gif" title="Open full-size animation"><img src="docs/assets/devops-zoo-bw-containers.gif" alt="DevOps Zoo ship carrying Docker, CI/CD, Vault, Ansible and Helm illustrations" width="420" /></a>
+  <a href="docs/assets/devops-zoo-bw-containers.gif" title="Open full-size animation"><img src="docs/assets/devops-zoo-bw-containers.gif" alt="DevOps Zoo ship carrying Docker, CI/CD, Vault, Ansible and Helm illustrations" width="900" /></a>
 </p>
 
 Hands-on DevOps learning with concise guides, reproducible labs and exercises.
