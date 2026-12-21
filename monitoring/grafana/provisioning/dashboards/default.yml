@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: monitoring-lab
+    orgId: 1
+    folder: DevOps learning
+    type: file
+    disableDeletion: false
+    editable: false
+    options:
+      path: /var/lib/grafana/dashboards

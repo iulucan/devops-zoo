@@ -1,0 +1,40 @@
+rule_files:
+  - /etc/prometheus/alerts.yml
+evaluation_interval: 5s
+tests:
+  - name: healthy-target
+    interval: 5s
+    input_series:
+      - series: 'up{job="grafana",instance="grafana:3000"}'
+        values: '1x12'
+    alert_rule_test:
+      - eval_time: 60s
+        alertname: GrafanaTargetDown
+        exp_alerts: []
+  - name: pending-then-firing
+    interval: 5s
+    input_series:
+      - series: 'up{job="grafana",instance="grafana:3000"}'
+        values: '0x12'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: GrafanaTargetDown
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: GrafanaTargetDown
+        exp_alerts:
+          - exp_labels:
+              job: grafana
+              instance: grafana:3000
+              severity: warning
+            exp_annotations:
+              summary: Grafana scrape target is down
+  - name: recovered-target
+    interval: 5s
+    input_series:
+      - series: 'up{job="grafana",instance="grafana:3000"}'
+        values: '0x7 1x5'
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: GrafanaTargetDown
+        exp_alerts: []
