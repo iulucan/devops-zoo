@@ -1,0 +1,59 @@
+- name: Validate the local lab input contract
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost'
+      - ansible_connection == 'local'
+      - not (ansible_become | default(false) | bool)
+      - lab_root is string
+      - lab_root is match('^/tmp/devops-ansible[.][A-Za-z0-9_-]+/service$')
+      - lab_environment in ['dev', 'staging', 'prod']
+      - lab_port is integer
+      - lab_port >= 1 and lab_port <= 65535
+      - lab_revision is string
+      - lab_revision is match('^v[1-9][0-9]*$')
+    fail_msg: "LAB_INPUT_VALIDATION: use localhost/local, an owned temporary service path, a supported environment, integer port, and revision vN."
+    quiet: true
+
+- name: Inspect the target without following a target symlink
+  ansible.builtin.stat:
+    path: "{{ lab_root }}"
+    follow: false
+  register: lab_target
+
+- name: Require a directory or an absent target
+  ansible.builtin.assert:
+    that:
+      - not (lab_target.stat.islnk | default(false))
+      - not lab_target.stat.exists or (lab_target.stat.isdir | default(false))
+    fail_msg: "LAB_OWNERSHIP_VALIDATION: the target must be an owned directory, never a symlink."
+    quiet: true
+
+- name: Verify ownership of an existing lab directory
+  when: lab_target.stat.exists
+  block:
+    - name: Inspect the ownership marker
+      ansible.builtin.stat:
+        path: "{{ lab_root }}/.ansible-lab-owned"
+        follow: false
+      register: lab_marker
+
+    - name: Require a regular ownership marker
+      ansible.builtin.assert:
+        that:
+          - lab_marker.stat.isreg | default(false)
+          - not (lab_marker.stat.islnk | default(false))
+        fail_msg: "LAB_OWNERSHIP_VALIDATION: an existing target needs this lab's regular marker."
+        quiet: true
+
+    - name: Read the lab ownership marker
+      ansible.builtin.slurp:
+        src: "{{ lab_root }}/.ansible-lab-owned"
+      register: lab_marker_content
+      no_log: true
+
+    - name: Confirm the ownership marker value
+      ansible.builtin.assert:
+        that:
+          - (lab_marker_content.content | b64decode) == lab_owned_marker
+        fail_msg: "LAB_OWNERSHIP_VALIDATION: the target does not belong to this lab."
+        quiet: true

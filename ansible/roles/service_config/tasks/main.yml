@@ -1,0 +1,26 @@
+- name: Validate inputs and existing directory ownership
+  ansible.builtin.import_tasks: validate.yml
+  tags: always
+
+- name: Create the local service directory
+  ansible.builtin.file:
+    path: "{{ lab_root }}"
+    state: directory
+    mode: '0755'
+  tags: config
+
+- name: Mark the directory as owned by this lab
+  ansible.builtin.copy:
+    dest: "{{ lab_root }}/.ansible-lab-owned"
+    content: "{{ lab_owned_marker }}"
+    mode: '0600'
+    force: false
+  tags: config
+
+- name: Render the service configuration
+  ansible.builtin.template:
+    src: service.conf.j2
+    dest: "{{ lab_root }}/app.conf"
+    mode: '0644'
+  notify: Record simulated reload
+  tags: config

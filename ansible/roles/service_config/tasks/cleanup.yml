@@ -1,0 +1,9 @@
+- name: Validate inputs and cleanup ownership
+  ansible.builtin.import_tasks: validate.yml
+  tags: always
+
+- name: Remove the owned service directory
+  ansible.builtin.file:
+    path: "{{ lab_root }}"
+    state: absent
+  tags: cleanup

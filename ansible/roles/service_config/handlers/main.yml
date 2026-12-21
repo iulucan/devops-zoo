@@ -1,0 +1,5 @@
+- name: Record simulated reload
+  ansible.builtin.copy:
+    dest: "{{ lab_root }}/reload-requested.txt"
+    content: "revision={{ lab_revision }}\n"
+    mode: '0644'
