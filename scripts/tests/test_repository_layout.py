@@ -14,7 +14,7 @@ from repository_index import ROOT, learning_projects
 class LayoutTests(unittest.TestCase):
     def test_topic_catalogue_matches_public_layout(self):
         expected = ['linux','docker','github-actions','terraform','ansible','kubernetes',
-                    'helm','jenkins','argo','monitoring','k8s','k8s-certifications']
+                    'helm','jenkins','argo','monitoring','devops-hands-on','k8s-certifications']
         self.assertEqual([p['path'] for p in learning_projects()], expected)
         self.assertFalse(list(ROOT.glob('Project*')))
         self.assertTrue((ROOT/'k8s-certifications'/'README.md').is_file())

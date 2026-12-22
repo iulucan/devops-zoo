@@ -16,7 +16,7 @@ For every tracked source file, use the [file index](docs/structure/file-index.md
 | 08 | [Jenkins controller and agent](jenkins/README.md) | Authenticated controller, separate agent, Declarative pipeline, reports and recovery. | Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md |
 | 09 | [Argo CD and Argo Workflows](argo/README.md) | GitOps reconciliation, app-of-apps, public Git/recovery, DAGs, retries and task RBAC. | Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md |
 | 10 | [Prometheus and Grafana](monitoring/README.md) | Scrape metrics, query PromQL, provision dashboards and observe alert failure/recovery. | Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md |
-| 11 | [Kubernetes freestyle practice](k8s/README.md) | A separate space for future experiments and study notes. | Scaffold only; no runtime claims |
+| 11 | [DevOps hands-on scratchpad](devops-hands-on/README.md) | Exploratory practice notes on topics that come up, one folder per topic. | Scaffold only; notes are not verified labs |
 | 12 | [Kubernetes certifications](k8s-certifications/README.md) | Pointer to the k8s-yaml-zoo certification practice repository. | Pointer only; no exam completion claims |
 
 ## Suggested starting routes
@@ -153,14 +153,14 @@ Scrape metrics, query PromQL, provision dashboards and observe alert failure/rec
 - Workflow: [monitoring.yml](github-actions/workflow-examples/monitoring.yml).
 - Cleanup: follow the owning lab guide; remove only resources that exercise created.
 
-## k8s · Kubernetes freestyle practice
+## devops-hands-on · DevOps hands-on scratchpad
 
-A separate space for future experiments and study notes.
+Exploratory practice notes on topics that come up, one folder per topic.
 
-- Folder: [k8s](k8s/README.md)
-- Prerequisites: Choose prerequisites per future exercise.
-- Practice: [README.md](k8s/README.md)
-- Verification: Scaffold only; no runtime claims.
+- Folder: [devops-hands-on](devops-hands-on/README.md)
+- Prerequisites: Choose prerequisites per topic.
+- Practice: [README.md](devops-hands-on/README.md)
+- Verification: Scaffold only; notes are not verified labs.
 - Cleanup: follow the owning lab guide; remove only resources that exercise created.
 
 ## k8s-certifications · Kubernetes certifications

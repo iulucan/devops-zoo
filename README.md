@@ -29,7 +29,7 @@ to start every service or complete every lab at once.
 | 08 | [Jenkins controller and agent](jenkins/README.md) | Authenticated controller, separate agent, Declarative pipeline, reports and recovery. |
 | 09 | [Argo CD and Argo Workflows](argo/README.md) | GitOps reconciliation, app-of-apps, public Git/recovery, DAGs, retries and task RBAC. |
 | 10 | [Prometheus and Grafana](monitoring/README.md) | Scrape metrics, query PromQL, provision dashboards and observe alert failure/recovery. |
-| 11 | [Kubernetes freestyle practice](k8s/README.md) | A separate space for future experiments and study notes. |
+| 11 | [DevOps hands-on scratchpad](devops-hands-on/README.md) | Exploratory practice notes on topics that come up, one folder per topic. |
 | 12 | [Kubernetes certifications](k8s-certifications/README.md) | Pointer to the k8s-yaml-zoo certification practice repository. |
 
 <!-- learning-order:end -->
@@ -38,7 +38,7 @@ to start every service or complete every lab at once.
 
 - [Docker multi-stage builds](docker/labs/multi-stage-builds/README.md): Go service, Dockerfiles and runtime checks.
 - [Kubernetes](kubernetes/README.md): structured guides and verified labs.
-- [k8s](k8s/README.md): a separate freestyle practice space.
+- [DevOps hands-on](devops-hands-on/README.md): scratchpad for exploratory practice.
 - [Kubernetes certifications](k8s-certifications/README.md): pointer to the dedicated certification repository.
 - [k8s-yaml-zoo](https://github.com/iulucan/k8s-yaml-zoo): certification and practice companion.
 
@@ -59,7 +59,7 @@ devops-zoo/
 ├── jenkins/
 ├── argo/
 ├── monitoring/
-├── k8s/
+├── devops-hands-on/
 └── k8s-certifications/
 ```
 

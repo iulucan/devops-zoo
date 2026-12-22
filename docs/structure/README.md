@@ -4,7 +4,7 @@
 
 The ten core topics use stable lowercase names. Multi-stage builds live under
 `docker/labs/multi-stage-builds/`; structured Kubernetes material is in
-`kubernetes/`. The `k8s/` scaffold is for future practice; `k8s-certifications/` points to k8s-yaml-zoo.
+`kubernetes/`. The `devops-hands-on/` scratchpad is for exploratory practice; `k8s-certifications/` points to k8s-yaml-zoo.
 
 Use `01-topic.md` for ordered lesson series. Tool entry names remain standard:
 Dockerfile, Jenkinsfile, Chart.yaml, main.tf and go.mod.
