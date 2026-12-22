@@ -30,7 +30,7 @@ to start every service or complete every lab at once.
 | 09 | [Argo CD and Argo Workflows](argo/README.md) | GitOps reconciliation, app-of-apps, public Git/recovery, DAGs, retries and task RBAC. |
 | 10 | [Prometheus and Grafana](monitoring/README.md) | Scrape metrics, query PromQL, provision dashboards and observe alert failure/recovery. |
 | 11 | [Kubernetes freestyle practice](k8s/README.md) | A separate space for future experiments and study notes. |
-| 12 | [Kubernetes certification preparation](k8s-certifications/README.md) | CKA, CKAD and CKS study scaffolds for later development. |
+| 12 | [Kubernetes certifications](k8s-certifications/README.md) | Pointer to the k8s-yaml-zoo certification practice repository. |
 
 <!-- learning-order:end -->
 
@@ -39,8 +39,8 @@ to start every service or complete every lab at once.
 - [Docker multi-stage builds](docker/labs/multi-stage-builds/README.md): Go service, Dockerfiles and runtime checks.
 - [Kubernetes](kubernetes/README.md): structured guides and verified labs.
 - [k8s](k8s/README.md): a separate freestyle practice space.
-- [Kubernetes certifications](k8s-certifications/README.md): CKA, CKAD and CKS study scaffolds.
-- [k8s-yaml-zoo](https://github.com/iulucan/k8s-yaml-zoo): dedicated certification and practice companion.
+- [Kubernetes certifications](k8s-certifications/README.md): pointer to the dedicated certification repository.
+- [k8s-yaml-zoo](https://github.com/iulucan/k8s-yaml-zoo): certification and practice companion.
 
 ## Repository map
 
@@ -60,7 +60,7 @@ devops-zoo/
 ├── argo/
 ├── monitoring/
 ├── k8s/
-└── k8s-certifications/{CKA,CKAD,CKS}/
+└── k8s-certifications/
 ```
 
 [Every tracked file](docs/structure/file-index.md) · [Folder conventions](docs/structure/README.md) ·

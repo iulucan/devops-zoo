@@ -17,7 +17,7 @@ For every tracked source file, use the [file index](docs/structure/file-index.md
 | 09 | [Argo CD and Argo Workflows](argo/README.md) | GitOps reconciliation, app-of-apps, public Git/recovery, DAGs, retries and task RBAC. | Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md |
 | 10 | [Prometheus and Grafana](monitoring/README.md) | Scrape metrics, query PromQL, provision dashboards and observe alert failure/recovery. | Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md |
 | 11 | [Kubernetes freestyle practice](k8s/README.md) | A separate space for future experiments and study notes. | Scaffold only; no runtime claims |
-| 12 | [Kubernetes certification preparation](k8s-certifications/README.md) | CKA, CKAD and CKS study scaffolds for later development. | Scaffold only; no exam completion claims |
+| 12 | [Kubernetes certifications](k8s-certifications/README.md) | Pointer to the k8s-yaml-zoo certification practice repository. | Pointer only; no exam completion claims |
 
 ## Suggested starting routes
 
@@ -163,14 +163,14 @@ A separate space for future experiments and study notes.
 - Verification: Scaffold only; no runtime claims.
 - Cleanup: follow the owning lab guide; remove only resources that exercise created.
 
-## k8s-certifications · Kubernetes certification preparation
+## k8s-certifications · Kubernetes certifications
 
-CKA, CKAD and CKS study scaffolds for later development.
+Pointer to the k8s-yaml-zoo certification practice repository.
 
 - Folder: [k8s-certifications](k8s-certifications/README.md)
-- Prerequisites: See the selected certification study folder.
+- Prerequisites: None; study happens in k8s-yaml-zoo.
 - Practice: [README.md](k8s-certifications/README.md)
-- Verification: Scaffold only; no exam completion claims.
+- Verification: Pointer only; no exam completion claims.
 - Cleanup: follow the owning lab guide; remove only resources that exercise created.
 
 Generated from [projects.json](docs/structure/projects.json).

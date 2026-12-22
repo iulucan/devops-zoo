@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **397**.
+Total tracked files: **394**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -317,10 +317,7 @@ Total tracked files: **397**.
 
 | File | Purpose |
 | --- | --- |
-| [CKA/README.md](../../k8s-certifications/CKA/README.md) | CKA study space |
-| [CKAD/README.md](../../k8s-certifications/CKAD/README.md) | CKAD study space |
-| [CKS/README.md](../../k8s-certifications/CKS/README.md) | CKS study space |
-| [README.md](../../k8s-certifications/README.md) | Kubernetes certification study |
+| [README.md](../../k8s-certifications/README.md) | Kubernetes certifications |
 
 ## kubernetes
 

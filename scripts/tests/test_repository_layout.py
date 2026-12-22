@@ -17,8 +17,7 @@ class LayoutTests(unittest.TestCase):
                     'helm','jenkins','argo','monitoring','k8s','k8s-certifications']
         self.assertEqual([p['path'] for p in learning_projects()], expected)
         self.assertFalse(list(ROOT.glob('Project*')))
-        for certification in ('CKA','CKAD','CKS'):
-            self.assertTrue((ROOT/'k8s-certifications'/certification/'README.md').is_file())
+        self.assertTrue((ROOT/'k8s-certifications'/'README.md').is_file())
 
     def test_gitops_uses_current_public_paths_and_reachable_revisions(self):
         argo = 'argo/argocd/runtime/'

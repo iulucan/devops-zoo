@@ -17,7 +17,7 @@ Terraform → Ansible → Kubernetes → Helm → Jenkins → Argo CD/Workflows 
 Go and multi-stage builds are available inside the Docker labs.
 
 Use the question-and-answer workbooks for Linux, Docker, GitHub Actions,
-Kubernetes and Terraform. CKA, CKAD and CKS practice will also develop in
+Kubernetes and Terraform. CKAD and CKA practice will also develop in
 [k8s-yaml-zoo](https://github.com/iulucan/k8s-yaml-zoo).
 
 For changes, open a focused issue, implement and test the exercise, then link a PR.
