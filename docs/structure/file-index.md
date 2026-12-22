@@ -97,6 +97,12 @@ Total tracked files: **394**.
 | [workflows/retries-and-operations.md](../../argo/workflows/retries-and-operations.md) | Retries, failed dependencies and operational control |
 | [workflows/security-and-artifacts.md](../../argo/workflows/security-and-artifacts.md) | Workflows security, artifacts and platform boundaries |
 
+## devops-hands-on
+
+| File | Purpose |
+| --- | --- |
+| [README.md](../../devops-hands-on/README.md) | DevOps hands-on |
+
 ## docker
 
 | File | Purpose |
@@ -306,12 +312,6 @@ Total tracked files: **394**.
 | [start-agent.sh](../../jenkins/start-agent.sh) | Shell lab runner or owned-resource helper |
 | [test_runtime.sh](../../jenkins/test_runtime.sh) | Shell lab runner or owned-resource helper |
 | [verify_runtime.py](../../jenkins/verify_runtime.py) | Verify this lab through authenticated Jenkins APIs; never print credentials. |
-
-## k8s
-
-| File | Purpose |
-| --- | --- |
-| [README.md](../../k8s/README.md) | Kubernetes freestyle practice |
 
 ## k8s-certifications
 

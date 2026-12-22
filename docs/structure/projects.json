@@ -126,14 +126,14 @@
       "workflow": "github-actions/workflow-examples/monitoring.yml"
     },
     {
-      "id": "k8s",
-      "path": "k8s",
-      "title": "Kubernetes freestyle practice",
-      "summary": "A separate space for future experiments and study notes.",
-      "prerequisites": "Choose prerequisites per future exercise",
+      "id": "devops-hands-on",
+      "path": "devops-hands-on",
+      "title": "DevOps hands-on scratchpad",
+      "summary": "Exploratory practice notes on topics that come up, one folder per topic.",
+      "prerequisites": "Choose prerequisites per topic",
       "start": "README.md",
       "lab": "README.md",
-      "verification": "Scaffold only; no runtime claims"
+      "verification": "Scaffold only; notes are not verified labs"
     },
     {
       "id": "k8s-certifications",
@@ -157,7 +157,7 @@
     "jenkins",
     "argo",
     "monitoring",
-    "k8s",
+    "devops-hands-on",
     "k8s-certifications"
   ]
 }
