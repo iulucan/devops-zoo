@@ -138,12 +138,12 @@
     {
       "id": "k8s-certifications",
       "path": "k8s-certifications",
-      "title": "Kubernetes certification preparation",
-      "summary": "CKA, CKAD and CKS study scaffolds for later development.",
-      "prerequisites": "See the selected certification study folder",
+      "title": "Kubernetes certifications",
+      "summary": "Pointer to the k8s-yaml-zoo certification practice repository.",
+      "prerequisites": "None; study happens in k8s-yaml-zoo",
       "start": "README.md",
       "lab": "README.md",
-      "verification": "Scaffold only; no exam completion claims"
+      "verification": "Pointer only; no exam completion claims"
     }
   ],
   "learning_order": [
