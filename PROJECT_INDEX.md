@@ -88,6 +88,7 @@ Local inventory, role/template/handler, idempotence, check mode and drift repair
 - Folder: [ansible](ansible/README.md)
 - Prerequisites: Python virtual environment; locked dependencies; no remote host required.
 - Practice: [README.md](ansible/README.md)
+- Questions and answers: [practice workbook](ansible/exercises/README.md).
 - Quick access: [reference](ansible/../docs/quick-reference/ansible.md).
 - Verification: Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md.
 - Workflow: [ansible.yml](github-actions/workflow-examples/ansible.yml).

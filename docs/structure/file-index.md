@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **394**.
+Total tracked files: **395**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -38,6 +38,7 @@ Total tracked files: **394**.
 | [ansible.cfg](../../ansible/ansible.cfg) | Project configuration, fixture or supporting source |
 | [callback_plugins/lab_evidence.py](../../ansible/callback_plugins/lab_evidence.py) | Collect task outcomes without recording variables, results or module arguments. |
 | [cleanup.yml](../../ansible/cleanup.yml) | Ansible inventory, playbook, role or handler configuration |
+| [exercises/README.md](../../ansible/exercises/README.md) | Ansible · basic questions and answers |
 | [inventory.yml](../../ansible/inventory.yml) | Ansible inventory, playbook, role or handler configuration |
 | [requirements.in](../../ansible/requirements.in) | Python dependency requirements or lock |
 | [requirements.txt](../../ansible/requirements.txt) | Python dependency requirements or lock |

@@ -5,6 +5,9 @@ idempotence, preview an update, repair drift, and remove the lab files.
 Everything targets `localhost` over a local connection with `become: false`.
 The managed application is a configuration file; no daemon is started.
 
+Check the concepts first or afterwards with the
+[basic questions and answers](exercises/README.md); they are unscored.
+
 ## Concepts in this repository
 
 | Concept | Concrete example |
@@ -155,6 +158,7 @@ See [Terraform](../terraform/README.md) and the
 
 | Entry | Purpose |
 | --- | --- |
+| [exercises/README.md](exercises/README.md) | Twenty unscored basic questions with explained answers |
 | [roles/service_config/](roles/service_config) | Defaults, tasks, template, handlers and cleanup |
 | [callback_plugins/](callback_plugins) | Nonsecret event/evidence callback |
 | [inventory.yml](inventory.yml) | Localhost-only managed target |

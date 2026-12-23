@@ -1,6 +1,7 @@
 # Ansible quick reference
 
 [Runnable local lab](../../ansible/README.md) ·
+[Basic questions](../../ansible/exercises/README.md) ·
 [Terraform](terraform.md) · [Jenkins](jenkins.md)
 
 ## The small mental model
