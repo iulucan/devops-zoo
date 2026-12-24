@@ -13,6 +13,8 @@ Run the following commands from the repository root.
   ConfigMaps, existing Secret references, and checksum-driven rollouts.
 - [Release lifecycle](docs/release-lifecycle.md): install, HTTP test, upgrade,
   rollback, and uninstall in a disposable kind cluster with CI evidence.
+- [Basic questions and answers](exercises/README.md): twenty unscored concept
+  questions with explained answers.
 
 ## Application and Service ports
 
@@ -75,6 +77,7 @@ python3 helm/tests/test_port_values.py
 | [hello-chart/](hello-chart) | Chart metadata, schema, values and resource templates |
 | [environments/](environments) | Development/staging/production-like override profiles |
 | [docs/](docs) | Values, configuration and release lifecycle guides |
+| [exercises/README.md](exercises/README.md) | Twenty unscored basic questions with explained answers |
 | [tests/](tests) | Parsed render/schema regression tests |
 | [scripts/](scripts) | Disposable Helm install/upgrade/rollback runner |
 
