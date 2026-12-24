@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **395**.
+Total tracked files: **396**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -279,6 +279,7 @@ Total tracked files: **395**.
 | [environments/dev.yaml](../../helm/environments/dev.yaml) | YAML configuration or environment values |
 | [environments/prod.yaml](../../helm/environments/prod.yaml) | YAML configuration or environment values |
 | [environments/staging.yaml](../../helm/environments/staging.yaml) | YAML configuration or environment values |
+| [exercises/README.md](../../helm/exercises/README.md) | Helm · basic questions and answers |
 | [hello-chart/.helmignore](../../helm/hello-chart/.helmignore) | Helm packaging exclusions |
 | [hello-chart/Chart.yaml](../../helm/hello-chart/Chart.yaml) | YAML configuration or environment values |
 | [hello-chart/templates/NOTES.txt](../../helm/hello-chart/templates/NOTES.txt) | Project configuration, fixture or supporting source |

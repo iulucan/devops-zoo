@@ -113,6 +113,7 @@ Values, schema, environments, ConfigMaps/Secrets, install, upgrade and rollback.
 - Folder: [helm](helm/README.md)
 - Prerequisites: Helm; Python/PyYAML; disposable Kubernetes for runtime.
 - Practice: [docs/release-lifecycle.md](helm/docs/release-lifecycle.md)
+- Questions and answers: [practice workbook](helm/exercises/README.md).
 - Quick access: [reference](helm/docs/values-reference.md).
 - Verification: Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md.
 - Workflow: [helm-runtime.yml](github-actions/workflow-examples/helm-runtime.yml).

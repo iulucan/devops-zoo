@@ -88,6 +88,7 @@
       "lab": "docs/release-lifecycle.md",
       "verification": "Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md",
       "reference": "docs/values-reference.md",
+      "exercises": "exercises/README.md",
       "workflow": "github-actions/workflow-examples/helm-runtime.yml"
     },
     {
