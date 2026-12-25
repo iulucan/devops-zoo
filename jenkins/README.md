@@ -6,6 +6,7 @@ has **zero executors**. Only the agent executes build steps; it receives no
 controller home or Docker socket mount.
 
 Reference: [Jenkins cheat sheet](../docs/quick-reference/jenkins.md).
+Check the concepts with the unscored [basic questions and answers](exercises/README.md).
 
 ## What is included
 
@@ -104,6 +105,7 @@ production credentials are configured. Build retention is five builds.
 | Entry | Purpose |
 | --- | --- |
 | [app/](app) | Small Python application and report-producing tests |
+| [exercises/README.md](exercises/README.md) | Twenty unscored basic questions with explained answers |
 | [Jenkinsfile](Jenkinsfile) | Declarative agent-side pipeline |
 | [compose.yaml](compose.yaml) | Controller and separate WebSocket agent |
 | [bootstrap.groovy](bootstrap.groovy) | Disposable security/job/agent bootstrap |

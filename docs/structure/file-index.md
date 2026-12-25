@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **396**.
+Total tracked files: **397**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -310,6 +310,7 @@ Total tracked files: **396**.
 | [app/test_app.py](../../jenkins/app/test_app.py) | Python regression tests |
 | [bootstrap.groovy](../../jenkins/bootstrap.groovy) | Jenkins controller bootstrap configuration |
 | [compose.yaml](../../jenkins/compose.yaml) | Compose service, network and storage definition |
+| [exercises/README.md](../../jenkins/exercises/README.md) | Jenkins · basic questions and answers |
 | [plugins.txt](../../jenkins/plugins.txt) | Jenkins plugin versions |
 | [start-agent.sh](../../jenkins/start-agent.sh) | Shell lab runner or owned-resource helper |
 | [test_runtime.sh](../../jenkins/test_runtime.sh) | Shell lab runner or owned-resource helper |

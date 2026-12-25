@@ -126,6 +126,7 @@ Authenticated controller, separate agent, Declarative pipeline, reports and reco
 - Folder: [jenkins](jenkins/README.md)
 - Prerequisites: Docker Engine + Compose; Python; disposable sample credentials.
 - Practice: [README.md](jenkins/README.md)
+- Questions and answers: [practice workbook](jenkins/exercises/README.md).
 - Quick access: [reference](jenkins/../docs/quick-reference/jenkins.md).
 - Verification: Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md.
 - Workflow: [jenkins.yml](github-actions/workflow-examples/jenkins.yml).
