@@ -2,8 +2,9 @@
 
 Jenkins automates build/test/package/deployment workflows. A **Jenkinsfile**
 stores Pipeline as Code in Git. Start with the
-[controller/agent lab](../../jenkins/README.md) and its
-[actual Jenkinsfile](../../jenkins/Jenkinsfile).
+[controller/agent lab](../../jenkins/README.md), its
+[actual Jenkinsfile](../../jenkins/Jenkinsfile) and the
+[basic questions](../../jenkins/exercises/README.md).
 
 ## Vocabulary
 
