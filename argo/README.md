@@ -17,6 +17,7 @@ own project. Existing quick-reference URLs remain available.
 | [Workflows security](workflows/security-and-artifacts.md) | Minimal executor RBAC, pod identity, artifact repositories and resource controls |
 | [Executable lab](lab/README.md) | Disposable kind, pinned downloads, assertions and cleanup |
 | [Commands](docs/commands.md) | CD and Workflows cheat sheet / diagnosis tables |
+| [Basic questions](exercises/README.md) | Twenty unscored questions with explained answers for Argo CD and Workflows |
 
 ```mermaid
 flowchart LR
@@ -54,6 +55,7 @@ compatible. Exact sources and hashes: [shared toolchain lock](lab/toolchain.json
 | Entry | Purpose |
 | --- | --- |
 | [docs/](docs) | Tool comparison and scoped command cheat sheet |
+| [exercises/README.md](exercises/README.md) | Twenty unscored basic questions with explained answers |
 | [argocd/README.md](argocd/README.md) | GitOps concepts, sync/recovery and project security |
 | [argocd/examples/](argocd/examples) | Restricted AppProject/Application and Helm values examples |
 | [argocd/runtime/README.md](argocd/runtime/README.md) | Public Git Core/app-of-apps/drift/Git-revert live lab |
