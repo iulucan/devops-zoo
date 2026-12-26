@@ -139,6 +139,7 @@ GitOps reconciliation, app-of-apps, public Git/recovery, DAGs, retries and task 
 - Folder: [argo](argo/README.md)
 - Prerequisites: Kubernetes concepts; Helm/Python for static checks; isolated CI for live labs.
 - Practice: [argocd/runtime/README.md](argo/argocd/runtime/README.md)
+- Questions and answers: [practice workbook](argo/exercises/README.md).
 - Quick access: [reference](argo/docs/commands.md).
 - Verification: Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md.
 - Workflow: [argocd-live.yml](github-actions/workflow-examples/argocd-live.yml).

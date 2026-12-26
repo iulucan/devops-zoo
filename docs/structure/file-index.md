@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **397**.
+Total tracked files: **398**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -84,6 +84,7 @@ Total tracked files: **397**.
 | [argocd/sync-and-recovery.md](../../argo/argocd/sync-and-recovery.md) | Sync, health, drift, pruning and recovery |
 | [docs/commands.md](../../argo/docs/commands.md) | Argo cheat sheet and troubleshooting |
 | [docs/comparison.md](../../argo/docs/comparison.md) | GitHub Actions vs Argo CD vs Argo Workflows |
+| [exercises/README.md](../../argo/exercises/README.md) | Argo CD and Argo Workflows · basic questions and answers |
 | [lab/README.md](../../argo/lab/README.md) | Disposable Argo CI lab |
 | [lab/requirements.txt](../../argo/lab/requirements.txt) | Python dependency requirements or lock |
 | [lab/run_lab.py](../../argo/lab/run_lab.py) | Disposable Linux/amd64 CI lab. Never reads or switches the user's kubeconfig. |
