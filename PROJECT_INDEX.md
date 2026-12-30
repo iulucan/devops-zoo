@@ -152,6 +152,7 @@ Scrape metrics, query PromQL, provision dashboards and observe alert failure/rec
 - Folder: [monitoring](monitoring/README.md)
 - Prerequisites: Docker Engine + Compose; curl; Python.
 - Practice: [docs/promql-workbook.md](monitoring/docs/promql-workbook.md)
+- Questions and answers: [practice workbook](monitoring/exercises/README.md).
 - Quick access: [reference](monitoring/../docs/quick-reference/monitoring.md).
 - Verification: Runtime recipe provided; not enabled in public CI. See docs/lab-evidence.md.
 - Workflow: [monitoring.yml](github-actions/workflow-examples/monitoring.yml).

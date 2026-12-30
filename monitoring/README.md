@@ -9,7 +9,8 @@ References: [Prometheus/Grafana cheat sheet](../docs/quick-reference/monitoring.
 [Grafana catalog and import guide](../docs/quick-reference/grafana-dashboards.md),
 [Centreon](../docs/quick-reference/centreon.md).
 The [live PromQL workbook](docs/promql-workbook.md) adds query exercises
-and phase-specific local JSON evidence.
+and phase-specific local JSON evidence. For a concept check first, use the
+unscored [basic questions and answers](exercises/README.md).
 
 ## Start locally
 
@@ -88,6 +89,7 @@ not a general production recommendation.
 | [prometheus/](prometheus) | Scrape targets, alert rules and rule-test cases |
 | [grafana/](grafana) | Dashboard JSON and datasource/dashboard provisioning |
 | [docs/promql-workbook.md](docs/promql-workbook.md) | Query workbook with actual API checks |
+| [exercises/README.md](exercises/README.md) | Twenty unscored basic questions with explained answers |
 | [test_runtime.sh](test_runtime.sh) | Metrics/alert failure-recovery runner |
 | [verify_queries.py](verify_queries.py) | PromQL and dashboard query verifier |
 
