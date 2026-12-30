@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **398**.
+Total tracked files: **399**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -416,6 +416,7 @@ Total tracked files: **398**.
 | [README.md](../../monitoring/README.md) | Prometheus + Grafana monitoring lab |
 | [compose.yaml](../../monitoring/compose.yaml) | Compose service, network and storage definition |
 | [docs/promql-workbook.md](../../monitoring/docs/promql-workbook.md) | Live PromQL workbook |
+| [exercises/README.md](../../monitoring/exercises/README.md) | Prometheus and Grafana · basic questions and answers |
 | [grafana/dashboards/basics.json](../../monitoring/grafana/dashboards/basics.json) | Provisioned Grafana dashboard |
 | [grafana/provisioning/dashboards/default.yml](../../monitoring/grafana/provisioning/dashboards/default.yml) | Grafana dashboard/datasource provisioning |
 | [grafana/provisioning/datasources/prometheus.yml](../../monitoring/grafana/provisioning/datasources/prometheus.yml) | Grafana dashboard/datasource provisioning |

@@ -7,7 +7,8 @@
 | Alertmanager | Route/group/deduplicate notifications from Prometheus alerts |
 | [Centreon](centreon.md) | Host/service checks, pollers, thresholds, and notifications |
 
-Start with the [two-service lab](../../monitoring/README.md).
+Start with the [two-service lab](../../monitoring/README.md) and its
+[basic questions](../../monitoring/exercises/README.md).
 It includes a provisioned dashboard and a real target-down alert exercise.
 For more detail: [PromQL selectors, rates, and aggregations](promql.md) ·
 [finding/importing ready-made Grafana dashboards](grafana-dashboards.md).
