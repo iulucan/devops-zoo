@@ -18,6 +18,7 @@ Repository notes are in English; no prior Linux administration is assumed.
 | 09 | [Storage, archives and checksums](topics/09-storage-and-archives.md) |
 | 10 | [Service and log inspection](topics/10-services-and-logs.md) |
 | Exercises | [Practice studio: 50 questions, mini challenges and recovery capstone](exercises/README.md) |
+| Extra questions | [20 unscored basics the stations do not cover](exercises/extra-basics.md) |
 | Practice | [Isolated Ubuntu/Debian exercise](labs/README.md) |
 | Lookup | [Command cheat sheet](reference/commands.md) |
 | Continue | [Linux for DevOps: releases, health, rollback, SSH and diagnostics](devops/README.md) |
@@ -53,6 +54,7 @@ instead of assuming an old tutorial is still current.
 | [exercises/README.md](exercises/README.md) | Scored question/answer workbook, capstone and personal progress |
 | [topics/](topics) | Ordered 01–10 general Linux lessons |
 | [reference/commands.md](reference/commands.md) | Command lookup with purpose and caveats |
+| [exercises/extra-basics.md](exercises/extra-basics.md) | 20 unscored, explanation-only questions on extra basics (not part of the 100 points) |
 | [labs/README.md](labs/README.md) | Ubuntu/Debian fundamentals lab and ownership rules |
 | [devops/README.md](devops/README.md) | Automation, releases/health/rollback, SSH and diagnostics |
 
