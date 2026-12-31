@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **400**.
+Total tracked files: **401**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -127,6 +127,7 @@ Total tracked files: **400**.
 | [exercises/README.md](../../docker/exercises/README.md) | Docker practice studio |
 | [exercises/assets/practice-studio.svg](../../docker/exercises/assets/practice-studio.svg) | Repo-native SVG learning illustration |
 | [exercises/capstone.md](../../docker/exercises/capstone.md) | Capstone · healthy inside, broken outside |
+| [exercises/extra-basics.md](../../docker/exercises/extra-basics.md) | Docker · extra basic questions and answers |
 | [exercises/progress-template.md](../../docker/exercises/progress-template.md) | Docker practice · personal progress sheet |
 | [exercises/quick-check.md](../../docker/exercises/quick-check.md) | Quick round · ten scenarios |
 | [labs/README.md](../../docker/labs/README.md) | CLI and Compose hands-on |

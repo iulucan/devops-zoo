@@ -22,6 +22,7 @@ try the [quick recall round](exercises/quick-check.md), or diagnose the
 | 08 | [Daemon diagnostics and configuration](reference/daemon-operations.md) |
 | 09 | [What changed: deprecated vs removed vs supported](reference/current-status.md) |
 | 10 | [50-question practice studio, mini challenges and self-assessment](exercises/README.md) |
+| 11 | [20 extra unscored questions on subjects the stations do not cover](exercises/extra-basics.md) |
 
 Prerequisites: a running Linux-container Docker Engine (Desktop is one option),
 Buildx, the `docker compose` plugin and Python 3.10+ for the verification driver.
@@ -56,6 +57,7 @@ Kubernetes migration are separate exercises; this lab does neither.
 | --- | --- |
 | [concepts/](concepts) | Architecture, images/builds, networking/storage and registries |
 | [exercises/README.md](exercises/README.md) | Question/answer stations, quick recall, capstone and personal progress template |
+| [exercises/extra-basics.md](exercises/extra-basics.md) | 20 unscored, explanation-only questions on extra basics (not part of the 100 points) |
 | [labs/README.md](labs/README.md) | Owned CLI/Compose HTTP, network and persistence exercise |
 | [reference/](reference) | Commands, security, daemon operations and dated compatibility |
 
