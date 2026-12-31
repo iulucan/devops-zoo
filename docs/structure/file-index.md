@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **399**.
+Total tracked files: **400**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -392,6 +392,7 @@ Total tracked files: **399**.
 | [exercises/assets/practice-studio.svg](../../linux/exercises/assets/practice-studio.svg) | Repo-native SVG learning illustration |
 | [exercises/capstone.md](../../linux/exercises/capstone.md) | Capstone · recover a release report |
 | [exercises/capstone.sh](../../linux/exercises/capstone.sh) | Disposable fixture: predict a failure, repair the owned file, verify recovery. |
+| [exercises/extra-basics.md](../../linux/exercises/extra-basics.md) | Linux · extra basic questions and answers |
 | [exercises/progress-template.md](../../linux/exercises/progress-template.md) | My Linux practice worksheet |
 | [exercises/quick-check.md](../../linux/exercises/quick-check.md) | Linux · quick recall |
 | [exercises/verify_workbook.py](../../linux/exercises/verify_workbook.py) | Check question identities and Bash syntax; optionally run bounded Linux drills. |

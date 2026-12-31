@@ -92,4 +92,9 @@ Sources: [Bash manual](https://www.gnu.org/software/bash/manual/bash.html),
 [systemctl](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html).
 Reference review: **2026-11-13**; use documentation matching your installed tools.
 
+For basic subjects the ten stations do not ask about (account files, `su` and
+`sudo`, special mode bits, `awk`, `nice`, `ulimit`, `fstab`, `cron`, SSH keys),
+see the unscored [extra basic questions](extra-basics.md). They are outside the
+fifty scored questions and the progress records.
+
 Continue after the foundations with [Linux for DevOps](../devops/README.md).
