@@ -119,6 +119,12 @@ new drills and quiz scores are manual learning activities; they are not silently
 executed or automatically graded by opening a page. Track authored material,
 CI implementation evidence and your own repetition separately.
 
+For basic subjects the ten stations do not ask about (multi-stage builds,
+`.dockerignore`, restart policies, memory limits, `docker cp`, env files, network
+modes, log rotation), see the unscored
+[extra basic questions](extra-basics.md). They are outside the fifty scored
+questions and the progress records.
+
 Compatibility answers were reviewed against the linked official sources on
 **2026-11-07**. Use the installed versions and official release notes when old
 tutorial advice differs. Each station links its relevant source and project guide.
