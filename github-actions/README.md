@@ -8,6 +8,7 @@ remain available; the [repository map](../docs/structure/README.md) explains the
 | Learn | Guide |
 | --- | --- |
 | Questions, code drills and personal learning charts | [Practice studio: 50 explained questions](exercises/README.md) |
+| Extra basics the stations skip (unscored) | [20 extra questions on Git, GitHub and Actions](exercises/extra-basics.md) |
 | Git, staging, branches, conflicts, revert and repository features | [Git and repository essentials](docs/git-and-repository-basics.md) |
 | Repository → branch → issue → PR → review → merge | [GitHub collaboration](docs/github-collaboration.md) |
 | CI, delivery, deployment, jobs and artifacts | [Core concepts](docs/concepts.md) |
@@ -49,6 +50,7 @@ Use public issues and PRs in this repository for new work.
 | Entry | Purpose |
 | --- | --- |
 | [exercises/README.md](exercises/README.md) | Scored workbook, artifact diagnosis capstone and visual progress |
+| [exercises/extra-basics.md](exercises/extra-basics.md) | 20 unscored extra questions (not part of the 100 points); Git answers partly checked locally, Actions answers explanation only |
 | [docs/](docs) | GitHub collaboration, workflow mechanics, reuse, security and diagnosis |
 | [smoke.sh](smoke.sh) | Exact HTTP checks for a supplied candidate binary |
 | [failure_recovery.sh](failure_recovery.sh) | Owned scratch assertion-failure/recovery drill |

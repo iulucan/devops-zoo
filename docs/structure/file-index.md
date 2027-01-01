@@ -2,7 +2,7 @@
 
 Every versioned file is listed below, including CI, topic guides and shared assets.
 Local `.git/`, `.lab-output/`, ignored caches and credentials are excluded.
-Total tracked files: **401**.
+Total tracked files: **402**.
 
 [Project catalogue](../../PROJECT_INDEX.md) · [Structure conventions](README.md) · [Verification scope](../lab-evidence.md)
 
@@ -251,6 +251,7 @@ Total tracked files: **401**.
 | [exercises/assets/practice-studio.svg](../../github-actions/exercises/assets/practice-studio.svg) | Repo-native SVG learning illustration |
 | [exercises/capstone.md](../../github-actions/exercises/capstone.md) | Capstone · valid checksum, wrong source |
 | [exercises/capstone.py](../../github-actions/exercises/capstone.py) | Prove separate artifact integrity/source gates in an owned temporary workspace. |
+| [exercises/extra-basics.md](../../github-actions/exercises/extra-basics.md) | GitHub and GitHub Actions · extra basic questions and answers |
 | [exercises/progress-template.md](../../github-actions/exercises/progress-template.md) | My GitHub + Actions practice worksheet |
 | [exercises/quick-check.md](../../github-actions/exercises/quick-check.md) | GitHub + Actions · quick recall |
 | [exercises/verify_workbook.py](../../github-actions/exercises/verify_workbook.py) | Validate workbook identities/syntax and optionally execute its bounded local drills. |

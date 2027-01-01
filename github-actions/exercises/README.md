@@ -86,6 +86,14 @@ the ignored draft, then follow the [recording guide](../../docs/progress/automat
 This topic uses the stable semantic key `github-actions` and question IDs `GHA-*`,
 independently of folder numbers and historical Docker/Kubernetes keys.
 
+## Extra basic questions
+
+For Git, GitHub and Actions subjects the ten stations do not ask about (`stash`,
+`reset`, `reflog`, `cherry-pick`, CODEOWNERS, Dependabot, `schedule`,
+`GITHUB_TOKEN`, service containers, runners), see the unscored
+[extra basic questions](extra-basics.md). They are outside the fifty scored
+questions and the progress records.
+
 ## Real pipeline boundary
 
 The existing [workflow](../../.github/workflows/cicd-learning.yml) runs the actual
